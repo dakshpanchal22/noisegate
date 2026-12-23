@@ -1,0 +1,37 @@
+[
+  {
+    "n": 8,
+    "mean_abs_delta": 0.14875,
+    "naive_false_alarm": 0.395,
+    "noisegate_false_alarm": 0.0,
+    "mde": 0.4952549765796449
+  },
+  {
+    "n": 12,
+    "mean_abs_delta": 0.13979166666666684,
+    "naive_false_alarm": 0.415,
+    "noisegate_false_alarm": 0.0075,
+    "mde": 0.40437399506472116
+  },
+  {
+    "n": 20,
+    "mean_abs_delta": 0.10149999999999998,
+    "naive_false_alarm": 0.3875,
+    "noisegate_false_alarm": 0.015,
+    "mde": 0.313226749705005
+  },
+  {
+    "n": 32,
+    "mean_abs_delta": 0.081875,
+    "naive_false_alarm": 0.4225,
+    "noisegate_false_alarm": 0.0275,
+    "mde": 0.24762748828982245
+  },
+  {
+    "n": 48,
+    "mean_abs_delta": 0.06442708333333334,
+    "naive_false_alarm": 0.445,
+    "noisegate_false_alarm": 0.03,
+    "mde": 0.20218699753236058
+  }
+]

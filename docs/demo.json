@@ -27,7 +27,7 @@
     "min_effect_points": 5.0,
     "power_target": 0.8,
     "verdict": "regression",
-    "verdict_reason": "drop of 52.1 points is larger than this suite's noise (p=0.0000)",
+    "verdict_reason": "drop of 52.1 points is larger than this suite's noise (p=<0.0001)",
     "regressed": [
       "t-002",
       "t-003",
