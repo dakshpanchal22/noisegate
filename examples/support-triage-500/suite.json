@@ -1,0 +1,7009 @@
+{
+ "suite": "support-triage-500",
+ "description": "Generated extension of the hand-written 48-case suite: 500 tickets, 125 per intent, generated from phrasings so the suite-size experiment can be measured at n up to 500. Accuracy here is not comparable with the hand-written suite.",
+ "defaults": {
+  "repeats": 5
+ },
+ "cases": [
+  {
+   "id": "g-0001",
+   "input": "why is there a delivery charge of 49 on ORD-ORD-61750",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-61750"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0002",
+   "input": "push notifications stopped after the update (order ORD-86387)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-86387"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0003",
+   "input": "please change the email on my account (order ORD-64810)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-64810"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0004",
+   "input": "please hold the shipment for ORD-ORD-84115, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-84115"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0005",
+   "input": "billing address on the receipt is my old office (order ORD-18108)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-18108"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0006",
+   "input": "the app crashes when i open the orders tab",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0007",
+   "input": "someone changed my delivery address without asking (order ORD-25439)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-25439"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0008",
+   "input": "do you deliver on sundays, i need ORD-ORD-86231 sooner",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-86231"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0009",
+   "input": "why is there a delivery charge of 119 on ORD-ORD-18229",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-18229"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0010",
+   "input": "the api returns 500 on /v1/orders since this morning (order ORD-79693)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-79693"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0011",
+   "input": "my company details are missing from the invoice header",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0012",
+   "input": "the box was crushed and one item is missing from ORD-ORD-41994",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-41994"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0013",
+   "input": "please cancel auto renewal, i do not want another charge (order ORD-55020)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-55020"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0014",
+   "input": "the invoice pdf downloads blank",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0015",
+   "input": "how do i transfer workspace ownership to a colleague (order ORD-74089)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-74089"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0016",
+   "input": "wrong colour arrived on ORD-ORD-85107",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-85107"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0017",
+   "input": "the price on ORD-ORD-75100 is different from what the site showed",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-75100"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0018",
+   "input": "i am not getting the otp so i cannot log in",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0019",
+   "input": "please change the email on my account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0020",
+   "input": "ORD-ORD-60566 is stuck at out for delivery since monday",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-60566"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0021",
+   "input": "i was charged twice for ORD-ORD-56591, please refund the extra",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-56591"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0022",
+   "input": "the app logs me out every time i close it (order ORD-47674)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-47674"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0023",
+   "input": "someone changed my delivery address without asking (order ORD-75078)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-75078"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0024",
+   "input": "the tracking number for ORD-ORD-27947 does not work",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-27947"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0025",
+   "input": "refund for ORD-ORD-57024 has not arrived after 8 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-57024"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0026",
+   "input": "uploading a photo fails at the end (order ORD-29830)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-29830"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0027",
+   "input": "please change the email on my account (order ORD-87217)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-87217"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0028",
+   "input": "where is ORD-ORD-80069, it says delivered but nothing came",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-80069"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0029",
+   "input": "why is there a delivery charge of 126 on ORD-ORD-77566",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-77566"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0030",
+   "input": "the tracking map shows a blank grey box (order ORD-99204)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-99204"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0031",
+   "input": "someone changed my delivery address without asking (order ORD-23570)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-23570"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0032",
+   "input": "where is ORD-ORD-37363, it says delivered but nothing came",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-37363"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0033",
+   "input": "why is there a delivery charge of 59 on ORD-ORD-23419",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-23419"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0034",
+   "input": "push notifications stopped after the update (order ORD-57659)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-57659"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0035",
+   "input": "i have two accounts, please merge them (order ORD-29470)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-29470"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0036",
+   "input": "two of three items in ORD-ORD-26101 arrived",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-26101"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0037",
+   "input": "the subscription renewed at full price on ORD-ORD-21257",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-21257"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0038",
+   "input": "search returns nothing for orders i know exist, tried ORD-ORD-72733",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-72733"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0039",
+   "input": "please remove my saved card from the account (order ORD-79239)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-79239"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0040",
+   "input": "please hold the shipment for ORD-ORD-79220, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-79220"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0041",
+   "input": "the price on ORD-ORD-77947 is different from what the site showed",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-77947"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0042",
+   "input": "the api returns 500 on /v1/orders since this morning (order ORD-75889)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-75889"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0043",
+   "input": "my company details are missing from the invoice header",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0044",
+   "input": "the tracking number for ORD-ORD-39719 does not work",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-39719"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0045",
+   "input": "why is there a delivery charge of 100 on ORD-ORD-13661",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-13661"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0046",
+   "input": "the dashboard takes 9 seconds to load a report (order ORD-89316)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-89316"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0047",
+   "input": "i want to upgrade my plan from next month",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0048",
+   "input": "delivery for ORD-ORD-54267 has been delayed 9 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-54267"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0049",
+   "input": "i need a refund for ORD-ORD-72845, the item came damaged",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-72845"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0050",
+   "input": "two factor codes are rejected as expired (order ORD-96584)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-96584"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0051",
+   "input": "i want to upgrade my plan from next month",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0052",
+   "input": "do you deliver on sundays, i need ORD-ORD-61883 sooner",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-61883"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0053",
+   "input": "the invoice for ORD-ORD-32282 shows 820 but i paid less",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-32282"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0054",
+   "input": "the invoice pdf downloads blank",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0055",
+   "input": "my company details are missing from the invoice header",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0056",
+   "input": "please hold the shipment for ORD-ORD-11866, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-11866"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0057",
+   "input": "the invoice for ORD-ORD-28251 shows 2076 but i paid less",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-28251"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0058",
+   "input": "the api returns 500 on /v1/orders since this morning (order ORD-37889)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-37889"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0059",
+   "input": "my company details are missing from the invoice header (order ORD-81349)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-81349"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0060",
+   "input": "the courier says address not found but it is correct on ORD-ORD-70052",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-70052"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0061",
+   "input": "please cancel auto renewal, i do not want another charge (order ORD-75752)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-75752"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0062",
+   "input": "push notifications stopped after the update (order ORD-67688)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-67688"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0063",
+   "input": "please change the email on my account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0064",
+   "input": "two of three items in ORD-ORD-82938 arrived",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-82938"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0065",
+   "input": "please cancel auto renewal, i do not want another charge (order ORD-73240)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-73240"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0066",
+   "input": "the app crashes when i open the orders tab (order ORD-46296)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-46296"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0067",
+   "input": "i lost access to the phone number on the account (order ORD-18305)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-18305"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0068",
+   "input": "please hold the shipment for ORD-ORD-36136, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-36136"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0069",
+   "input": "please cancel auto renewal, i do not want another charge (order ORD-72657)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-72657"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0070",
+   "input": "push notifications stopped after the update",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0071",
+   "input": "i lost access to the phone number on the account (order ORD-25941)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-25941"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0072",
+   "input": "wrong colour arrived on ORD-ORD-66143",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-66143"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0073",
+   "input": "refund for ORD-ORD-30243 has not arrived after 12 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-30243"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0074",
+   "input": "search returns nothing for orders i know exist, tried ORD-ORD-27990",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-27990"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0075",
+   "input": "i need to add team members with limited access (order ORD-73866)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-73866"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0076",
+   "input": "delivery for ORD-ORD-66560 has been delayed 8 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-66560"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0077",
+   "input": "my card was declined twice then it went through on ORD-ORD-51749",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-51749"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0078",
+   "input": "the app crashes when i open the orders tab (order ORD-70118)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-70118"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0079",
+   "input": "someone changed my delivery address without asking (order ORD-91779)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-91779"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0080",
+   "input": "wrong colour arrived on ORD-ORD-39957",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-39957"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0081",
+   "input": "refund for ORD-ORD-33796 has not arrived after 4 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-33796"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0082",
+   "input": "the payment page spins forever after i press pay",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0083",
+   "input": "i want to delete my account and all my data (order ORD-77473)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-77473"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0084",
+   "input": "can you deliver ORD-ORD-17540 to a different address",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-17540"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0085",
+   "input": "my card was declined twice then it went through on ORD-ORD-45248",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-45248"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0086",
+   "input": "the dashboard takes 6 seconds to load a report (order ORD-39151)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-39151"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0087",
+   "input": "i lost access to the phone number on the account (order ORD-82491)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-82491"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0088",
+   "input": "the box was crushed and one item is missing from ORD-ORD-41252",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-41252"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0089",
+   "input": "i was charged twice for ORD-ORD-50893, please refund the extra",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-50893"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0090",
+   "input": "the api returns 500 on /v1/orders since this morning (order ORD-75547)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-75547"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0091",
+   "input": "how do i transfer workspace ownership to a colleague",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0092",
+   "input": "the courier says address not found but it is correct on ORD-ORD-34832",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-34832"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0093",
+   "input": "the subscription renewed at full price on ORD-ORD-95210",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-95210"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0094",
+   "input": "push notifications stopped after the update",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0095",
+   "input": "i have two accounts, please merge them",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0096",
+   "input": "do you deliver on sundays, i need ORD-ORD-55554 sooner",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-55554"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0097",
+   "input": "the invoice for ORD-ORD-43501 shows 2064 but i paid less",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-43501"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0098",
+   "input": "i am not getting the otp so i cannot log in",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0099",
+   "input": "my name is spelled wrong on the profile and on ORD-ORD-48411",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-48411"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0100",
+   "input": "the box was crushed and one item is missing from ORD-ORD-10474",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-10474"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0101",
+   "input": "please cancel auto renewal, i do not want another charge (order ORD-14515)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-14515"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0102",
+   "input": "search returns nothing for orders i know exist, tried ORD-ORD-53952",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-53952"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0103",
+   "input": "my name is spelled wrong on the profile and on ORD-ORD-36342",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-36342"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0104",
+   "input": "where is ORD-ORD-21764, it says delivered but nothing came",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-21764"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0105",
+   "input": "i was charged twice for ORD-ORD-49275, please refund the extra",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-49275"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0106",
+   "input": "i am not getting the otp so i cannot log in (order ORD-79361)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-79361"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0107",
+   "input": "i want to upgrade my plan from next month",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0108",
+   "input": "ORD-ORD-91095 is stuck at out for delivery since monday",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-91095"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0109",
+   "input": "the price on ORD-ORD-92225 is different from what the site showed",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-92225"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0110",
+   "input": "push notifications stopped after the update (order ORD-78649)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-78649"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0111",
+   "input": "please change the email on my account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0112",
+   "input": "the courier says address not found but it is correct on ORD-ORD-21153",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-21153"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0113",
+   "input": "billing address on the receipt is my old office (order ORD-23751)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-23751"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0114",
+   "input": "the app crashes when i open the orders tab",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0115",
+   "input": "i lost access to the phone number on the account (order ORD-69893)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-69893"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0116",
+   "input": "please hold the shipment for ORD-ORD-22051, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-22051"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0117",
+   "input": "the price on ORD-ORD-43055 is different from what the site showed",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-43055"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0118",
+   "input": "the dashboard takes 13 seconds to load a report (order ORD-36898)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-36898"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0119",
+   "input": "i lost access to the phone number on the account (order ORD-60142)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-60142"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0120",
+   "input": "i want to return ORD-ORD-90868, the size is wrong",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-90868"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0121",
+   "input": "the invoice for ORD-ORD-53486 shows 1340 but i paid less",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-53486"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0122",
+   "input": "the tracking map shows a blank grey box (order ORD-84417)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-84417"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0123",
+   "input": "please change the email on my account (order ORD-98080)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-98080"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0124",
+   "input": "do you deliver on sundays, i need ORD-ORD-77703 sooner",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-77703"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0125",
+   "input": "the subscription renewed at full price on ORD-ORD-81968",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-81968"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0126",
+   "input": "the app logs me out every time i close it (order ORD-70158)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-70158"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0127",
+   "input": "my name is spelled wrong on the profile and on ORD-ORD-37618",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-37618"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0128",
+   "input": "the box was crushed and one item is missing from ORD-ORD-44315",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-44315"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0129",
+   "input": "billing address on the receipt is my old office (order ORD-24768)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-24768"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0130",
+   "input": "the app logs me out every time i close it",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0131",
+   "input": "please change the email on my account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0132",
+   "input": "the courier says address not found but it is correct on ORD-ORD-55083",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-55083"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0133",
+   "input": "why is there a delivery charge of 55 on ORD-ORD-54338",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-54338"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0134",
+   "input": "the api returns 500 on /v1/orders since this morning",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0135",
+   "input": "someone changed my delivery address without asking (order ORD-87224)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-87224"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0136",
+   "input": "i want to return ORD-ORD-46783, the size is wrong",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-46783"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0137",
+   "input": "billing address on the receipt is my old office (order ORD-29518)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-29518"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0138",
+   "input": "push notifications stopped after the update (order ORD-58935)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-58935"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0139",
+   "input": "unsubscribe me from marketing but keep order updates (order ORD-82633)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-82633"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0140",
+   "input": "wrong colour arrived on ORD-ORD-63855",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-63855"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0141",
+   "input": "can you send a gst invoice for ORD-ORD-47513",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-47513"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0142",
+   "input": "uploading a photo fails at the end (order ORD-64377)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-64377"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0143",
+   "input": "my name is spelled wrong on the profile and on ORD-ORD-95566",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-95566"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0144",
+   "input": "delivery for ORD-ORD-83049 has been delayed 8 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-83049"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0145",
+   "input": "can you send a gst invoice for ORD-ORD-19852",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-19852"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0146",
+   "input": "the app logs me out every time i close it (order ORD-69373)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-69373"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0147",
+   "input": "i want to delete my account and all my data (order ORD-41992)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-41992"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0148",
+   "input": "please hold the shipment for ORD-ORD-41342, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-41342"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0149",
+   "input": "i need a refund for ORD-ORD-12632, the item came damaged",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-12632"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0150",
+   "input": "the payment page spins forever after i press pay",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0151",
+   "input": "please change the email on my account (order ORD-85272)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-85272"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0152",
+   "input": "please hold the shipment for ORD-ORD-38306, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-38306"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0153",
+   "input": "my card was declined twice then it went through on ORD-ORD-68439",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-68439"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0154",
+   "input": "the app crashes when i open the orders tab (order ORD-65731)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-65731"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0155",
+   "input": "i lost access to the phone number on the account (order ORD-61317)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-61317"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0156",
+   "input": "ORD-ORD-42566 is stuck at out for delivery since monday",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-42566"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0157",
+   "input": "can you send a gst invoice for ORD-ORD-99400",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-99400"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0158",
+   "input": "two factor codes are rejected as expired",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0159",
+   "input": "please change the email on my account (order ORD-26469)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-26469"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0160",
+   "input": "do you deliver on sundays, i need ORD-ORD-26772 sooner",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-26772"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0161",
+   "input": "billing address on the receipt is my old office (order ORD-24697)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-24697"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0162",
+   "input": "push notifications stopped after the update",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0163",
+   "input": "my company details are missing from the invoice header (order ORD-80448)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-80448"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0164",
+   "input": "can you deliver ORD-ORD-41766 to a different address",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-41766"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0165",
+   "input": "please cancel auto renewal, i do not want another charge (order ORD-63976)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-63976"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0166",
+   "input": "the app crashes when i open the orders tab (order ORD-75314)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-75314"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0167",
+   "input": "someone changed my delivery address without asking (order ORD-39863)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-39863"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0168",
+   "input": "delivery for ORD-ORD-54309 has been delayed 8 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-54309"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0169",
+   "input": "billing address on the receipt is my old office (order ORD-10885)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-10885"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0170",
+   "input": "push notifications stopped after the update (order ORD-74971)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-74971"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0171",
+   "input": "i have two accounts, please merge them (order ORD-39024)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-39024"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0172",
+   "input": "two of three items in ORD-ORD-34551 arrived",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-34551"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0173",
+   "input": "my card was declined twice then it went through on ORD-ORD-17394",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-17394"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0174",
+   "input": "the app crashes when i open the orders tab (order ORD-88135)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-88135"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0175",
+   "input": "i want to upgrade my plan from next month (order ORD-61553)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-61553"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0176",
+   "input": "the courier says address not found but it is correct on ORD-ORD-20402",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-20402"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0177",
+   "input": "can you send a gst invoice for ORD-ORD-78786",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-78786"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0178",
+   "input": "the dashboard takes 7 seconds to load a report",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0179",
+   "input": "i lost access to the phone number on the account (order ORD-10376)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-10376"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0180",
+   "input": "can you deliver ORD-ORD-26214 to a different address",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-26214"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0181",
+   "input": "why is there a delivery charge of 51 on ORD-ORD-50461",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-50461"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0182",
+   "input": "the app crashes when i open the orders tab",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0183",
+   "input": "i have two accounts, please merge them (order ORD-72198)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-72198"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0184",
+   "input": "delivery for ORD-ORD-63054 has been delayed 8 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-63054"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0185",
+   "input": "the subscription renewed at full price on ORD-ORD-18126",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-18126"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0186",
+   "input": "i am not getting the otp so i cannot log in",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0187",
+   "input": "my company details are missing from the invoice header (order ORD-51482)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-51482"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0188",
+   "input": "the courier says address not found but it is correct on ORD-ORD-93097",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-93097"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0189",
+   "input": "the coupon did not apply on ORD-ORD-71045 and i paid full price",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-71045"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0190",
+   "input": "the dashboard takes 9 seconds to load a report",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0191",
+   "input": "please change the email on my account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0192",
+   "input": "the box was crushed and one item is missing from ORD-ORD-52965",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-52965"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0193",
+   "input": "why is there a delivery charge of 65 on ORD-ORD-88081",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-88081"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0194",
+   "input": "the payment page spins forever after i press pay",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0195",
+   "input": "please change the email on my account (order ORD-81383)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-81383"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0196",
+   "input": "wrong colour arrived on ORD-ORD-44719",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-44719"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0197",
+   "input": "the invoice for ORD-ORD-68584 shows 1009 but i paid less",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-68584"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0198",
+   "input": "the payment page spins forever after i press pay (order ORD-98356)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-98356"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0199",
+   "input": "unsubscribe me from marketing but keep order updates",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0200",
+   "input": "i want to return ORD-ORD-44122, the size is wrong",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-44122"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0201",
+   "input": "can you send a gst invoice for ORD-ORD-30096",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-30096"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0202",
+   "input": "search returns nothing for orders i know exist, tried ORD-ORD-42984",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-42984"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0203",
+   "input": "i have two accounts, please merge them",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0204",
+   "input": "wrong colour arrived on ORD-ORD-40292",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-40292"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0205",
+   "input": "i was charged twice for ORD-ORD-40525, please refund the extra",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-40525"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0206",
+   "input": "the invoice pdf downloads blank",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0207",
+   "input": "please remove my saved card from the account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0208",
+   "input": "do you deliver on sundays, i need ORD-ORD-23864 sooner",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-23864"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0209",
+   "input": "i need a refund for ORD-ORD-14909, the item came damaged",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-14909"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0210",
+   "input": "the app crashes when i open the orders tab (order ORD-43412)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-43412"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0211",
+   "input": "unsubscribe me from marketing but keep order updates",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0212",
+   "input": "do you deliver on sundays, i need ORD-ORD-91397 sooner",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-91397"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0213",
+   "input": "i was charged twice for ORD-ORD-81833, please refund the extra",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-81833"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0214",
+   "input": "i am not getting the otp so i cannot log in",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0215",
+   "input": "please remove my saved card from the account (order ORD-31455)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-31455"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0216",
+   "input": "the tracking number for ORD-ORD-97531 does not work",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-97531"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0217",
+   "input": "refund for ORD-ORD-56816 has not arrived after 8 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-56816"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0218",
+   "input": "search returns nothing for orders i know exist, tried ORD-ORD-61213",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-61213"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0219",
+   "input": "please change the email on my account (order ORD-30521)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-30521"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0220",
+   "input": "wrong colour arrived on ORD-ORD-57805",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-57805"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0221",
+   "input": "i was charged twice for ORD-ORD-28677, please refund the extra",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-28677"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0222",
+   "input": "the invoice pdf downloads blank",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0223",
+   "input": "i want to delete my account and all my data (order ORD-31209)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-31209"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0224",
+   "input": "wrong colour arrived on ORD-ORD-35865",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-35865"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0225",
+   "input": "i was charged twice for ORD-ORD-73273, please refund the extra",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-73273"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0226",
+   "input": "two factor codes are rejected as expired (order ORD-91309)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-91309"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0227",
+   "input": "i have two accounts, please merge them",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0228",
+   "input": "ORD-ORD-38591 is stuck at out for delivery since monday",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-38591"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0229",
+   "input": "can you send a gst invoice for ORD-ORD-26129",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-26129"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0230",
+   "input": "the api returns 500 on /v1/orders since this morning (order ORD-83707)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-83707"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0231",
+   "input": "unsubscribe me from marketing but keep order updates",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0232",
+   "input": "please hold the shipment for ORD-ORD-50136, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-50136"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0233",
+   "input": "i need a refund for ORD-ORD-61014, the item came damaged",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-61014"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0234",
+   "input": "push notifications stopped after the update (order ORD-13063)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-13063"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0235",
+   "input": "i lost access to the phone number on the account (order ORD-91077)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-91077"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0236",
+   "input": "the box was crushed and one item is missing from ORD-ORD-62473",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-62473"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0237",
+   "input": "why is there a delivery charge of 104 on ORD-ORD-22021",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-22021"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0238",
+   "input": "push notifications stopped after the update",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0239",
+   "input": "i want to upgrade my plan from next month (order ORD-77040)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-77040"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0240",
+   "input": "please hold the shipment for ORD-ORD-95556, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-95556"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0241",
+   "input": "the invoice for ORD-ORD-24363 shows 1093 but i paid less",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-24363"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0242",
+   "input": "the dashboard takes 13 seconds to load a report",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0243",
+   "input": "i need to add team members with limited access",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0244",
+   "input": "can you deliver ORD-ORD-46043 to a different address",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-46043"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0245",
+   "input": "refund for ORD-ORD-72928 has not arrived after 11 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-72928"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0246",
+   "input": "the invoice pdf downloads blank (order ORD-51822)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-51822"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0247",
+   "input": "i want to delete my account and all my data (order ORD-93436)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-93436"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0248",
+   "input": "the tracking number for ORD-ORD-44647 does not work",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-44647"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0249",
+   "input": "billing address on the receipt is my old office",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0250",
+   "input": "the tracking map shows a blank grey box",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0251",
+   "input": "someone changed my delivery address without asking",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0252",
+   "input": "two of three items in ORD-ORD-53362 arrived",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-53362"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0253",
+   "input": "the coupon did not apply on ORD-ORD-16329 and i paid full price",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-16329"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0254",
+   "input": "the dashboard takes 7 seconds to load a report",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0255",
+   "input": "please change the email on my account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0256",
+   "input": "do you deliver on sundays, i need ORD-ORD-77197 sooner",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-77197"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0257",
+   "input": "the subscription renewed at full price on ORD-ORD-95604",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-95604"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0258",
+   "input": "the app crashes when i open the orders tab (order ORD-49811)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-49811"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0259",
+   "input": "please remove my saved card from the account (order ORD-86492)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-86492"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0260",
+   "input": "delivery for ORD-ORD-72246 has been delayed 4 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-72246"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0261",
+   "input": "the coupon did not apply on ORD-ORD-69094 and i paid full price",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-69094"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0262",
+   "input": "uploading a photo fails at the end",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0263",
+   "input": "please change the email on my account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0264",
+   "input": "do you deliver on sundays, i need ORD-ORD-88889 sooner",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-88889"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0265",
+   "input": "the coupon did not apply on ORD-ORD-10052 and i paid full price",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-10052"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0266",
+   "input": "the app crashes when i open the orders tab (order ORD-41151)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-41151"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0267",
+   "input": "i need to add team members with limited access (order ORD-82210)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-82210"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0268",
+   "input": "the tracking number for ORD-ORD-89702 does not work",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-89702"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0269",
+   "input": "billing address on the receipt is my old office (order ORD-90371)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-90371"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0270",
+   "input": "i am not getting the otp so i cannot log in (order ORD-16355)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-16355"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0271",
+   "input": "i lost access to the phone number on the account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0272",
+   "input": "ORD-ORD-95921 is stuck at out for delivery since monday",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-95921"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0273",
+   "input": "the invoice for ORD-ORD-94412 shows 458 but i paid less",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-94412"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0274",
+   "input": "the tracking map shows a blank grey box",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0275",
+   "input": "unsubscribe me from marketing but keep order updates (order ORD-67154)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-67154"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0276",
+   "input": "i want to return ORD-ORD-38442, the size is wrong",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-38442"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0277",
+   "input": "can you send a gst invoice for ORD-ORD-40947",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-40947"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0278",
+   "input": "uploading a photo fails at the end",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0279",
+   "input": "my company details are missing from the invoice header (order ORD-92666)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-92666"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0280",
+   "input": "please hold the shipment for ORD-ORD-79549, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-79549"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0281",
+   "input": "i was charged twice for ORD-ORD-40648, please refund the extra",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-40648"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0282",
+   "input": "the api returns 500 on /v1/orders since this morning (order ORD-86720)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-86720"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0283",
+   "input": "i want to delete my account and all my data (order ORD-24666)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-24666"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0284",
+   "input": "can you deliver ORD-ORD-13766 to a different address",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-13766"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0285",
+   "input": "the price on ORD-ORD-15589 is different from what the site showed",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-15589"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0286",
+   "input": "the app crashes when i open the orders tab (order ORD-87394)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-87394"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0287",
+   "input": "please remove my saved card from the account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0288",
+   "input": "wrong colour arrived on ORD-ORD-36628",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-36628"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0289",
+   "input": "billing address on the receipt is my old office (order ORD-92776)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-92776"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0290",
+   "input": "i am not getting the otp so i cannot log in (order ORD-94714)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-94714"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0291",
+   "input": "how do i transfer workspace ownership to a colleague (order ORD-12741)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-12741"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0292",
+   "input": "where is ORD-ORD-58237, it says delivered but nothing came",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-58237"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0293",
+   "input": "the subscription renewed at full price on ORD-ORD-91038",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-91038"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0294",
+   "input": "the payment page spins forever after i press pay (order ORD-77976)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-77976"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0295",
+   "input": "i lost access to the phone number on the account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0296",
+   "input": "wrong colour arrived on ORD-ORD-47632",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-47632"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0297",
+   "input": "please cancel auto renewal, i do not want another charge (order ORD-17073)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-17073"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0298",
+   "input": "i am not getting the otp so i cannot log in (order ORD-34185)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-34185"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0299",
+   "input": "please remove my saved card from the account (order ORD-30826)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-30826"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0300",
+   "input": "delivery for ORD-ORD-24407 has been delayed 3 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-24407"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0301",
+   "input": "the price on ORD-ORD-23704 is different from what the site showed",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-23704"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0302",
+   "input": "i am not getting the otp so i cannot log in (order ORD-61720)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-61720"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0303",
+   "input": "someone changed my delivery address without asking",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0304",
+   "input": "i want to return ORD-ORD-81425, the size is wrong",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-81425"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0305",
+   "input": "billing address on the receipt is my old office (order ORD-70412)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-70412"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0306",
+   "input": "the tracking map shows a blank grey box",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0307",
+   "input": "how do i transfer workspace ownership to a colleague (order ORD-69022)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-69022"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0308",
+   "input": "can you deliver ORD-ORD-67514 to a different address",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-67514"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0309",
+   "input": "the coupon did not apply on ORD-ORD-70557 and i paid full price",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-70557"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0310",
+   "input": "push notifications stopped after the update (order ORD-49519)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-49519"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0311",
+   "input": "my company details are missing from the invoice header (order ORD-30445)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-30445"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0312",
+   "input": "two of three items in ORD-ORD-31092 arrived",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-31092"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0313",
+   "input": "refund for ORD-ORD-23343 has not arrived after 12 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-23343"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0314",
+   "input": "the api returns 500 on /v1/orders since this morning (order ORD-29440)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-29440"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0315",
+   "input": "my name is spelled wrong on the profile and on ORD-ORD-35715",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-35715"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0316",
+   "input": "i want to return ORD-ORD-60900, the size is wrong",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-60900"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0317",
+   "input": "my card was declined twice then it went through on ORD-ORD-67216",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-67216"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0318",
+   "input": "two factor codes are rejected as expired (order ORD-12898)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-12898"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0319",
+   "input": "i want to upgrade my plan from next month (order ORD-41756)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-41756"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0320",
+   "input": "two of three items in ORD-ORD-94829 arrived",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-94829"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0321",
+   "input": "the price on ORD-ORD-94107 is different from what the site showed",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-94107"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0322",
+   "input": "the api returns 500 on /v1/orders since this morning",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0323",
+   "input": "how do i transfer workspace ownership to a colleague (order ORD-22827)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-22827"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0324",
+   "input": "the tracking number for ORD-ORD-92524 does not work",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-92524"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0325",
+   "input": "my card was declined twice then it went through on ORD-ORD-12576",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-12576"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0326",
+   "input": "two factor codes are rejected as expired",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0327",
+   "input": "please change the email on my account (order ORD-74204)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-74204"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0328",
+   "input": "please hold the shipment for ORD-ORD-36189, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-36189"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0329",
+   "input": "i need a refund for ORD-ORD-36867, the item came damaged",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-36867"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0330",
+   "input": "the app crashes when i open the orders tab",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0331",
+   "input": "i want to upgrade my plan from next month",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0332",
+   "input": "please hold the shipment for ORD-ORD-26042, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-26042"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0333",
+   "input": "billing address on the receipt is my old office (order ORD-45960)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-45960"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0334",
+   "input": "the app crashes when i open the orders tab (order ORD-65121)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-65121"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0335",
+   "input": "how do i transfer workspace ownership to a colleague (order ORD-24320)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-24320"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0336",
+   "input": "the tracking number for ORD-ORD-79084 does not work",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-79084"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0337",
+   "input": "the coupon did not apply on ORD-ORD-19030 and i paid full price",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-19030"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0338",
+   "input": "the app logs me out every time i close it",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0339",
+   "input": "unsubscribe me from marketing but keep order updates",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0340",
+   "input": "please hold the shipment for ORD-ORD-71525, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-71525"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0341",
+   "input": "the price on ORD-ORD-43233 is different from what the site showed",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-43233"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0342",
+   "input": "the app logs me out every time i close it (order ORD-46858)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-46858"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0343",
+   "input": "my name is spelled wrong on the profile and on ORD-ORD-73559",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-73559"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0344",
+   "input": "wrong colour arrived on ORD-ORD-57504",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-57504"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0345",
+   "input": "my card was declined twice then it went through on ORD-ORD-84001",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-84001"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0346",
+   "input": "search returns nothing for orders i know exist, tried ORD-ORD-11964",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-11964"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0347",
+   "input": "i need to add team members with limited access",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0348",
+   "input": "the box was crushed and one item is missing from ORD-ORD-34335",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-34335"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0349",
+   "input": "can you send a gst invoice for ORD-ORD-62754",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-62754"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0350",
+   "input": "the invoice pdf downloads blank",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0351",
+   "input": "please remove my saved card from the account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0352",
+   "input": "delivery for ORD-ORD-67486 has been delayed 3 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-67486"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0353",
+   "input": "the invoice for ORD-ORD-40693 shows 3687 but i paid less",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-40693"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0354",
+   "input": "the app logs me out every time i close it (order ORD-73487)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-73487"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0355",
+   "input": "i lost access to the phone number on the account (order ORD-31576)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-31576"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0356",
+   "input": "where is ORD-ORD-52032, it says delivered but nothing came",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-52032"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0357",
+   "input": "the subscription renewed at full price on ORD-ORD-71048",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-71048"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0358",
+   "input": "two factor codes are rejected as expired (order ORD-93498)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-93498"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0359",
+   "input": "please change the email on my account (order ORD-16012)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-16012"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0360",
+   "input": "wrong colour arrived on ORD-ORD-73527",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-73527"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0361",
+   "input": "the coupon did not apply on ORD-ORD-91956 and i paid full price",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-91956"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0362",
+   "input": "two factor codes are rejected as expired (order ORD-72198)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-72198"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0363",
+   "input": "i have two accounts, please merge them (order ORD-54820)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-54820"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0364",
+   "input": "where is ORD-ORD-48388, it says delivered but nothing came",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-48388"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0365",
+   "input": "why is there a delivery charge of 84 on ORD-ORD-45611",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-45611"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0366",
+   "input": "the api returns 500 on /v1/orders since this morning",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0367",
+   "input": "i want to upgrade my plan from next month (order ORD-86867)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-86867"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0368",
+   "input": "where is ORD-ORD-82652, it says delivered but nothing came",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-82652"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0369",
+   "input": "i need a refund for ORD-ORD-49374, the item came damaged",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-49374"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0370",
+   "input": "the api returns 500 on /v1/orders since this morning",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0371",
+   "input": "please remove my saved card from the account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0372",
+   "input": "do you deliver on sundays, i need ORD-ORD-88159 sooner",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-88159"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0373",
+   "input": "the coupon did not apply on ORD-ORD-93046 and i paid full price",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-93046"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0374",
+   "input": "uploading a photo fails at the end (order ORD-33763)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-33763"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0375",
+   "input": "i need to add team members with limited access",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0376",
+   "input": "the box was crushed and one item is missing from ORD-ORD-83675",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-83675"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0377",
+   "input": "can you send a gst invoice for ORD-ORD-51743",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-51743"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0378",
+   "input": "two factor codes are rejected as expired (order ORD-17158)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-17158"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0379",
+   "input": "please change the email on my account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0380",
+   "input": "ORD-ORD-99124 is stuck at out for delivery since monday",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-99124"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0381",
+   "input": "billing address on the receipt is my old office",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0382",
+   "input": "i am not getting the otp so i cannot log in (order ORD-71891)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-71891"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0383",
+   "input": "please change the email on my account (order ORD-11222)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-11222"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0384",
+   "input": "wrong colour arrived on ORD-ORD-25905",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-25905"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0385",
+   "input": "refund for ORD-ORD-41754 has not arrived after 13 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-41754"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0386",
+   "input": "uploading a photo fails at the end",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0387",
+   "input": "i want to upgrade my plan from next month",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0388",
+   "input": "the courier says address not found but it is correct on ORD-ORD-97758",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-97758"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0389",
+   "input": "the price on ORD-ORD-17936 is different from what the site showed",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-17936"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0390",
+   "input": "the invoice pdf downloads blank (order ORD-50771)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-50771"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0391",
+   "input": "i want to delete my account and all my data",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0392",
+   "input": "can you deliver ORD-ORD-67504 to a different address",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-67504"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0393",
+   "input": "can you send a gst invoice for ORD-ORD-25296",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-25296"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0394",
+   "input": "two factor codes are rejected as expired",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0395",
+   "input": "my company details are missing from the invoice header (order ORD-46687)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-46687"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0396",
+   "input": "the courier says address not found but it is correct on ORD-ORD-88630",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-88630"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0397",
+   "input": "i was charged twice for ORD-ORD-88792, please refund the extra",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-88792"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0398",
+   "input": "the payment page spins forever after i press pay",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0399",
+   "input": "someone changed my delivery address without asking (order ORD-40717)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-40717"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0400",
+   "input": "the courier says address not found but it is correct on ORD-ORD-44477",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-44477"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0401",
+   "input": "i need a refund for ORD-ORD-15543, the item came damaged",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-15543"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0402",
+   "input": "the invoice pdf downloads blank (order ORD-81807)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-81807"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0403",
+   "input": "please remove my saved card from the account (order ORD-82571)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-82571"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0404",
+   "input": "the courier says address not found but it is correct on ORD-ORD-40675",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-40675"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0405",
+   "input": "billing address on the receipt is my old office (order ORD-37077)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-37077"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0406",
+   "input": "the app crashes when i open the orders tab",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0407",
+   "input": "how do i transfer workspace ownership to a colleague",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0408",
+   "input": "i want to return ORD-ORD-78401, the size is wrong",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-78401"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0409",
+   "input": "i need a refund for ORD-ORD-37878, the item came damaged",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-37878"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0410",
+   "input": "the tracking map shows a blank grey box (order ORD-85742)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-85742"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0411",
+   "input": "please remove my saved card from the account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0412",
+   "input": "wrong colour arrived on ORD-ORD-70743",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-70743"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0413",
+   "input": "why is there a delivery charge of 117 on ORD-ORD-55209",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-55209"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0414",
+   "input": "the app crashes when i open the orders tab (order ORD-36823)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-36823"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0415",
+   "input": "my company details are missing from the invoice header (order ORD-44288)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-44288"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0416",
+   "input": "wrong colour arrived on ORD-ORD-87741",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-87741"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0417",
+   "input": "refund for ORD-ORD-54412 has not arrived after 4 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-54412"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0418",
+   "input": "i am not getting the otp so i cannot log in (order ORD-14562)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-14562"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0419",
+   "input": "i lost access to the phone number on the account (order ORD-18412)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-18412"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0420",
+   "input": "the tracking number for ORD-ORD-21790 does not work",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-21790"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0421",
+   "input": "the coupon did not apply on ORD-ORD-97781 and i paid full price",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-97781"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0422",
+   "input": "the app logs me out every time i close it",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0423",
+   "input": "i want to delete my account and all my data (order ORD-43536)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-43536"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0424",
+   "input": "where is ORD-ORD-16165, it says delivered but nothing came",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-16165"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0425",
+   "input": "the price on ORD-ORD-73363 is different from what the site showed",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-73363"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0426",
+   "input": "search returns nothing for orders i know exist, tried ORD-ORD-36076",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-36076"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0427",
+   "input": "my company details are missing from the invoice header (order ORD-95526)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-95526"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0428",
+   "input": "can you deliver ORD-ORD-26271 to a different address",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-26271"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0429",
+   "input": "can you send a gst invoice for ORD-ORD-28762",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-28762"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0430",
+   "input": "the tracking map shows a blank grey box",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0431",
+   "input": "my company details are missing from the invoice header",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0432",
+   "input": "the tracking number for ORD-ORD-92361 does not work",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-92361"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0433",
+   "input": "why is there a delivery charge of 86 on ORD-ORD-72591",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-72591"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0434",
+   "input": "uploading a photo fails at the end (order ORD-17435)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-17435"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0435",
+   "input": "please remove my saved card from the account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0436",
+   "input": "the tracking number for ORD-ORD-30406 does not work",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-30406"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0437",
+   "input": "refund for ORD-ORD-31993 has not arrived after 9 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-31993"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0438",
+   "input": "search returns nothing for orders i know exist, tried ORD-ORD-73233",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-73233"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0439",
+   "input": "please change the email on my account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0440",
+   "input": "i want to return ORD-ORD-36426, the size is wrong",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-36426"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0441",
+   "input": "the coupon did not apply on ORD-ORD-22788 and i paid full price",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-22788"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0442",
+   "input": "uploading a photo fails at the end (order ORD-48472)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-48472"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0443",
+   "input": "i lost access to the phone number on the account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0444",
+   "input": "where is ORD-ORD-79020, it says delivered but nothing came",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-79020"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0445",
+   "input": "my card was declined twice then it went through on ORD-ORD-63600",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-63600"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0446",
+   "input": "uploading a photo fails at the end (order ORD-33609)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-33609"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0447",
+   "input": "i want to delete my account and all my data (order ORD-20389)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-20389"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0448",
+   "input": "the courier says address not found but it is correct on ORD-ORD-45899",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-45899"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0449",
+   "input": "i need a refund for ORD-ORD-92371, the item came damaged",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-92371"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0450",
+   "input": "the dashboard takes 13 seconds to load a report (order ORD-18610)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-18610"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0451",
+   "input": "someone changed my delivery address without asking",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0452",
+   "input": "i want to return ORD-ORD-74620, the size is wrong",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-74620"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0453",
+   "input": "the subscription renewed at full price on ORD-ORD-97226",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-97226"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0454",
+   "input": "the invoice pdf downloads blank",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0455",
+   "input": "how do i transfer workspace ownership to a colleague (order ORD-10608)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-10608"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0456",
+   "input": "please hold the shipment for ORD-ORD-56755, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-56755"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0457",
+   "input": "why is there a delivery charge of 77 on ORD-ORD-59989",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-59989"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0458",
+   "input": "i am not getting the otp so i cannot log in",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0459",
+   "input": "please remove my saved card from the account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0460",
+   "input": "delivery for ORD-ORD-32004 has been delayed 6 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-32004"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0461",
+   "input": "please cancel auto renewal, i do not want another charge",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0462",
+   "input": "the tracking map shows a blank grey box (order ORD-12318)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-12318"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0463",
+   "input": "my company details are missing from the invoice header (order ORD-41243)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-41243"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0464",
+   "input": "can you deliver ORD-ORD-33458 to a different address",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-33458"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0465",
+   "input": "the subscription renewed at full price on ORD-ORD-75635",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-75635"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0466",
+   "input": "i am not getting the otp so i cannot log in (order ORD-27950)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-27950"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0467",
+   "input": "i have two accounts, please merge them (order ORD-85083)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-85083"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0468",
+   "input": "the box was crushed and one item is missing from ORD-ORD-12425",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-12425"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0469",
+   "input": "my card was declined twice then it went through on ORD-ORD-89008",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-89008"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0470",
+   "input": "the app crashes when i open the orders tab",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0471",
+   "input": "how do i transfer workspace ownership to a colleague",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0472",
+   "input": "the tracking number for ORD-ORD-17019 does not work",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-17019"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0473",
+   "input": "billing address on the receipt is my old office",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0474",
+   "input": "two factor codes are rejected as expired (order ORD-24290)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-24290"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0475",
+   "input": "how do i transfer workspace ownership to a colleague (order ORD-76161)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-76161"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0476",
+   "input": "the box was crushed and one item is missing from ORD-ORD-62042",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-62042"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0477",
+   "input": "i was charged twice for ORD-ORD-15277, please refund the extra",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-15277"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0478",
+   "input": "the dashboard takes 12 seconds to load a report",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0479",
+   "input": "please change the email on my account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0480",
+   "input": "the tracking number for ORD-ORD-15166 does not work",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-15166"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0481",
+   "input": "why is there a delivery charge of 105 on ORD-ORD-25778",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-25778"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0482",
+   "input": "the dashboard takes 4 seconds to load a report (order ORD-87365)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-87365"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0483",
+   "input": "i need to add team members with limited access (order ORD-48482)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-48482"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0484",
+   "input": "i want to return ORD-ORD-21514, the size is wrong",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-21514"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0485",
+   "input": "the subscription renewed at full price on ORD-ORD-84734",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-84734"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0486",
+   "input": "the api returns 500 on /v1/orders since this morning (order ORD-58079)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-58079"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0487",
+   "input": "my company details are missing from the invoice header (order ORD-50698)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-50698"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0488",
+   "input": "delivery for ORD-ORD-81554 has been delayed 11 days",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-81554"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0489",
+   "input": "i was charged twice for ORD-ORD-31272, please refund the extra",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-31272"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0490",
+   "input": "push notifications stopped after the update (order ORD-45379)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "ORD-45379"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0491",
+   "input": "please change the email on my account",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0492",
+   "input": "can you deliver ORD-ORD-18128 to a different address",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-18128"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0493",
+   "input": "the subscription renewed at full price on ORD-ORD-24318",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "ORD-24318"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0494",
+   "input": "the tracking map shows a blank grey box",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0495",
+   "input": "i want to delete my account and all my data",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0496",
+   "input": "please hold the shipment for ORD-ORD-72290, i am travelling",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-72290"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0497",
+   "input": "billing address on the receipt is my old office",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "billing",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0498",
+   "input": "the payment page spins forever after i press pay",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "technical",
+     "order_id": "none"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0499",
+   "input": "my company details are missing from the invoice header (order ORD-46609)",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "account",
+     "order_id": "ORD-46609"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  },
+  {
+   "id": "g-0500",
+   "input": "wrong colour arrived on ORD-ORD-69281",
+   "check": {
+    "type": "json",
+    "required": {
+     "intent": "shipping",
+     "order_id": "ORD-69281"
+    }
+   },
+   "tags": [
+    "triage"
+   ]
+  }
+ ]
+}
