@@ -1,0 +1,46 @@
+name: gate
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: suite files are valid
+        run: python -m noisegate validate examples/support-triage/suite.json
+
+      - name: the demo page regenerates from the committed runs
+        run: python tools/build_demo.py
+
+      - name: an unchanged suite must not report a regression
+        run: |
+          set +e
+          python -m noisegate gate examples/support-triage/runs/calibration-a.json \
+                                   examples/support-triage/runs/calibration-b.json
+          code=$?
+          if [ "$code" -eq 1 ]; then
+            echo "::error::false alarm - an unchanged suite was reported as a regression"
+            exit 1
+          fi
+          exit 0
+
+      - name: a real regression must fail the gate
+        run: |
+          set +e
+          python -m noisegate gate examples/support-triage/runs/baseline.json \
+                                   examples/support-triage/runs/candidate-terse.json
+          code=$?
+          if [ "$code" -ne 1 ]; then
+            echo "::error::the gate missed a 52 point regression (exit $code)"
+            exit 1
+          fi
+          echo "gate failed the build as it should"
+          exit 0
