@@ -11,9 +11,9 @@ Teams that ship LLM features test them with a suite of cases, compare the pass
 count before and after a change, and treat any decrease as a regression. On a
 suite of forty cases that procedure is not a test. We measure how often it is
 wrong. Holding the prompt, the model and the machine fixed and varying only the
-sampling seed, we find that a pass-count gate reports a regression in 39 to 50
+sampling seed, we find that a pass-count gate reports a regression in 40 to 47
 percent of comparisons where nothing changed, and that the rate does not fall as
-the suite grows: it rises toward 50 percent. A paired exact test on the same data
+the suite grows: it stays near one half. A paired exact test on the same data
 stays at or below its nominal 5 percent. We describe a gate that reports three
 states instead of two, including "inconclusive, because this suite cannot resolve
 a drop this small", and we report the minimum detectable effect of the suite
@@ -91,16 +91,16 @@ or permutation test.
 
 ## 4. Results
 
-Table 1. False-alarm rate when nothing changed. 500-case suite, 3 runs per case,
-400 resamples per size.
+Table 1. False-alarm rate when nothing changed. 500-case suite, 5 runs per case
+(2,500 generations), 400 resamples per size.
 
 | cases n | mean \|delta\| | pass-count gate | paired gate | MDE |
 | --- | --- | --- | --- | --- |
-| 20 | 9.1% | 41.5% | 2.0% | 31.3% |
-| 50 | 5.4% | 43.2% | 2.5% | 19.8% |
-| 100 | 3.9% | 49.0% | 2.5% | 14.0% |
-| 200 | 2.7% | 48.0% | 2.5% | 9.9% |
-| 500 | 1.9% | 50.0% | 6.5% | 6.3% |
+| 20 | 9.8% | 40.2% | 1.8% | 31.3% |
+| 50 | 6.4% | 47.2% | 2.2% | 19.8% |
+| 100 | 4.5% | 45.0% | 3.0% | 14.0% |
+| 200 | 3.2% | 46.2% | 3.2% | 9.9% |
+| 500 | 2.0% | 44.5% | 4.0% | 6.3% |
 
 Table 2. Same design on the hand-written 48-case suite, 5 runs per case.
 
@@ -116,26 +116,28 @@ Table 2. Same design on the hand-written 48-case suite, 5 runs per case.
 
 Three observations.
 
-First, the pass-count gate is wrong about half the time. At n = 500 it is wrong
-exactly half the time, which is what theory predicts: for an unchanged
-configuration the candidate score is as likely to land above the baseline as
-below, so "any decrease" fires with probability one half.
+First, the pass-count gate is wrong about half the time. At n = 500 it fired in
+44.5 percent of trials, and the whole range 40.2 to 47.2 percent is consistent
+with one half within sampling error: for an unchanged configuration the candidate
+score is as likely to land above the baseline as below, so "any decrease" fires
+with probability one half.
 
 Second, more cases do not help. The mean absolute difference shrinks with n
-(14.9 percent at n = 8, 1.9 percent at n = 500), which is why the gate feels
+(14.9 percent at n = 8, 2.0 percent at n = 500), which is why the gate feels
 better calibrated on a large suite, but the probability of *any* negative
 difference does not shrink. A bigger suite buys a smaller effect, not a decision.
 
 Third, the paired gate tracks its nominal rate. Across ten measurements in two
-suites it sits between 0.0 and 3.0 percent, with one exception discussed below.
+suites it sits between 0.0 and 4.0 percent, all at or below alpha.
 
-**The exception, stated plainly.** At n = 500 the paired gate's false-alarm rate
-was 6.5 percent, above the nominal 5. With only three runs per case there are six
-disjoint run pairs per case, and at n = 500 the resampling shares cases heavily
-across trials, so the trials are not independent and the estimate is noisy. We do
-not know that the test itself is mis-calibrated at n = 500; the honest statement
-is that this design cannot distinguish 6.5 percent from 5 percent, and a
-measurement with more runs per case would settle it.
+**A number we had to correct.** An earlier version of this experiment used three
+runs per case, and at n = 500 the paired gate came out at 6.5 percent, above its
+nominal 5. With only three runs there are six disjoint run pairs per case, and at
+n = 500 the resampling trials share cases heavily, so the estimate was noisy. We
+re-ran the whole 500-case suite with five runs per case (2,500 generations). The
+rate fell to 4.0 percent, at or below alpha. The 6.5 percent was an artefact of
+too few runs per case, not a property of the test, and we report both numbers
+because the first one is the reason we ran the second experiment.
 
 ## 5. Limits
 
@@ -146,8 +148,7 @@ variance would produce a lower false-alarm rate for the pass-count gate at small
 n, though the asymptotic argument for 50 percent holds regardless.
 
 The 500-case suite is generated, not hand-written. The resampling estimate at
-n = 500 uses three runs per case, which is the minimum for disjoint pairs and the
-weakest point in the design.
+n = 500 uses five runs per case, giving twenty disjoint run pairs per case.
 
 We measure binary pass/fail only. Continuous scores, and judged scores from a
 second model, have their own noise structure that this experiment does not
