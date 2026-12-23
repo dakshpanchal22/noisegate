@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noisegate"
+version = "0.1.0"
+description = "Regression gate for LLM apps: tells a real drop from noise, and tells you when your suite is too small to know."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Daksh Panchal"}]
+keywords = ["llm", "evaluation", "regression-testing", "ci", "statistics"]
+dependencies = []
+
+[project.scripts]
+noisegate = "noisegate.cli:main"
+
+[tool.setuptools]
+packages = ["noisegate"]
