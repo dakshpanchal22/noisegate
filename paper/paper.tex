@@ -33,7 +33,10 @@ comparisons in which nothing changed, across suite sizes from 20 to 500 cases. T
 rate does not fall as the suite grows: it stays near one half, because for an
 unchanged configuration the candidate score is as likely to land above the baseline
 as below. A paired exact test on the same generations holds its nominal 5\% rate at
-every size (1.8\% to 4.0\%). We argue that a gate should report three outcomes
+every size (1.8\% to 4.0\%). A fixed-threshold rule, which fires only on a drop of
+some size, is considerably better than the sign rule but its error rate is set by
+the suite size: the same five-point threshold gives a 26.8\% false-alarm rate at 20
+cases and 3.5\% at 500. We argue that a gate should report three outcomes
 rather than two, and that every verdict should carry the minimum detectable effect
 of the suite that produced it. We release an open-source implementation and all
 generations behind these numbers. The contribution is the measurement, the
@@ -75,6 +78,10 @@ feel better calibrated. But the probability that the difference is negative does
 fall. A larger suite buys a smaller effect, not a decision.
 \item A paired exact test on the same generations holds its nominal rate at every
 size we measured, between 1.8\% and 4.0\% at $\alpha=0.05$.
+\item A fixed-threshold rule is much better than the sign rule, and at 500 cases it
+is close to equivalent to the paired test. But its calibration is set by the suite
+size, so a threshold tuned on one suite means something different on another
+(Section~\ref{sec:threshold}).
 \end{enumerate}
 
 \paragraph{Contribution.} The statistical machinery here is not new: McNemar's test
@@ -390,6 +397,95 @@ measurements in two suites, at $\alpha=0.05$. The paired design is more sensitiv
 than two independent proportions because it conditions on the cases, discarding the
 difficulty of each case and keeping only what changed.
 
+\subsection{Is a fixed threshold enough?}
+\label{sec:threshold}
+
+The sign rule is easy to dismiss, and the first objection to
+Section~\ref{sec:results} is that no competent team fails a build on a one-case
+decrease: they require a drop of some size before acting. That objection deserves a
+number, so we re-ran the same procedure with a fixed-threshold rule, which fires
+when the observed drop reaches $\tau$ points, for $\tau\in\{2,5,10,15\}$, on the
+same generations and the same resamples.
+
+To measure power as well as false alarms we inject a known regression. After the
+two runs are drawn, exactly $\mathrm{round}(\Delta n)$ cases that passed in the
+candidate draw are flipped to fail, preferring cases that also passed in the
+baseline so that the flip is a genuine pass-to-fail change. This is the empirical
+analogue of a system that has stopped handling a fixed fraction of the cases it
+used to handle. It keeps the real per-case structure and the real seed noise, and
+it makes the true effect exactly known. The injection is a simulation and we label
+it as one; it is not a second model.
+
+\begin{table*}[t]
+\centering
+\caption{Fixed-threshold rule against the paired test, on the same generations and
+resamples. Left block: false-alarm rate when nothing changed. Right block: detection
+rate when a real 10 point regression is injected. The paired test uses
+$\alpha=0.05$ and does not depend on $\tau$.}
+\label{tab:threshold}
+\footnotesize
+\begin{tabular}{r|rrrr|r||rrrr|r}
+\hline
+& \multicolumn{5}{c||}{false alarms (nothing changed)}
+& \multicolumn{5}{c}{power (real 10 point drop)} \\
+$n$ & $\tau{=}2$ & $\tau{=}5$ & $\tau{=}10$ & $\tau{=}15$ & paired
+    & $\tau{=}2$ & $\tau{=}5$ & $\tau{=}10$ & $\tau{=}15$ & paired \\
+\hline
+20  & 40.2\% & 26.8\% & 14.5\% & 8.0\%  & 1.5\%
+    & 76.2\% & 60.2\% & 47.2\% & 33.8\% & 4.8\% \\
+50  & 37.2\% & 29.8\% & 6.5\%  & 2.0\%  & 0.5\%
+    & 81.2\% & 74.5\% & 44.2\% & 25.5\% & 15.2\% \\
+100 & 31.5\% & 16.0\% & 3.8\%  & 0.5\%  & 1.8\%
+    & 88.0\% & 76.8\% & 46.5\% & 17.2\% & 31.0\% \\
+200 & 25.2\% & 9.8\%  & 0.5\%  & 0.0\%  & 1.8\%
+    & 96.2\% & 87.2\% & 45.8\% & 10.2\% & 61.8\% \\
+500 & 25.0\% & 3.5\%  & 0.0\%  & 0.0\%  & 3.2\%
+    & 100.0\% & 97.2\% & 50.7\% & 2.5\% & 96.0\% \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figure2.png}
+\caption{A fixed threshold's error rate is set by the suite size; the paired test's
+is not. Left: false alarms when nothing changed. Right: power against a real 10
+point drop. Each line is one suite size, from Table~\ref{tab:threshold}. The dashed
+line is the paired test, which does not depend on $\tau$.}
+\label{fig:threshold}
+\end{figure*}
+
+Table~\ref{tab:threshold} and Figure~\ref{fig:threshold} give the answer, and it is
+not the one the sign rule's failure suggests.
+
+\paragraph{A threshold is much better than a sign rule.} At $n=500$ and $\tau=10$
+the false-alarm rate is 0.0\% and the rule still detects a real 10 point drop 50.7\%
+of the time. A team gating on a ten point drop at five hundred cases is doing
+something defensible, and this paper should not be read as saying otherwise.
+
+\paragraph{A fixed threshold is not portable across suite sizes.} The same
+$\tau=5$ gives a 26.8\% false-alarm rate at $n=20$ and 3.5\% at $n=500$. The rule's
+calibration is set by the sample size, because the noise in the difference scales as
+$1/\sqrt n$ while the threshold does not. A team that tunes $\tau$ on a 500-case
+suite and then runs a 40-case suite in CI has silently changed the meaning of its
+gate, in the direction of more false alarms, and nothing in the output says so.
+
+\paragraph{At large $n$ the two are close to equivalent.} At $n=500$ the paired test
+and a five-point threshold agree closely: power 48.2\% against 50.5\% for a five
+point drop, false alarms 3.2\% against 3.5\%. Where the paired test earns its place
+is at small $n$, where no threshold separates signal from noise. At $n=20$ a
+five-point threshold fires on 26.8\% of unchanged runs and detects a real five point
+drop only 45.0\% of the time; the paired test fires on 1.5\% and detects 2.0\%, which
+is the honest answer, because a twenty-case suite cannot resolve a five point drop at
+all and the paired gate says so rather than guessing.
+
+We therefore revise the claim of this paper. It is not that a threshold rule is
+useless. It is that a gate which thresholds the \emph{sign} of the difference is
+useless; that a fixed threshold is only as good as the calibration it was handed;
+and that the calibration depends on a quantity, $n$, which teams change without
+noticing. A paired test needs no such tuning, and reporting $\Delta^{*}$ makes the
+dependence visible instead of hiding it.
+
 \section{A number we had to correct}
 \label{sec:correction}
 
@@ -492,9 +588,11 @@ model whose variance is not the variance of the system under test
 \cite{zheng2023judge}. Nothing here characterises that setting.
 
 \paragraph{The threshold $\tau$.} A team's choice of $\tau$ is a product decision,
-not a statistical one. We used 5 points throughout; a different $\tau$ changes which
-of the small differences are reported as \textsc{pass} rather than \textsc{inconclusive},
-but not the false-alarm measurement, which concerns only the sign of the difference.
+not a statistical one, and Section~\ref{sec:threshold} shows that it also interacts
+with suite size: the same $\tau$ means different things at different $n$. In the
+applied demonstration (Table~\ref{tab:demo}) we used $\tau=5$; a larger $\tau$ would
+report more of the small differences as \textsc{pass}, and the choice should be made
+against the resolution of the suite rather than in isolation.
 
 \paragraph{What is not claimed.} We do not claim the statistics are new, that McNemar
 or the bootstrap are improvements, or that this gate makes an underpowered suite
@@ -578,9 +676,12 @@ d76de3b94ac9545a
 
 A gate that fails on any decrease in a pass count is wrong about half the time when
 nothing has changed, and adding cases does not fix it, because a larger suite buys a
-smaller effect rather than a decision. A paired exact test on the same generations
-holds its nominal rate, and reporting the minimum detectable effect alongside the
-verdict turns an unanswerable question into an actionable one. We have measured this
+smaller effect rather than a decision. A fixed threshold is better, but its error
+rate is set by the suite size, so it is only as good as the calibration it was handed
+and a threshold tuned on one suite means something else on another. A paired exact
+test on the same generations holds its nominal rate at every size without tuning, and
+reporting the minimum detectable effect alongside the verdict turns an unanswerable
+question into an actionable one. We have measured this
 on real model output, published the generations, and shipped a gate that reports
 three outcomes instead of two.
 
