@@ -38,7 +38,7 @@ def main() -> int:
     cases = [c for c, runs in by_case.items() if len(runs) >= 2]
     k = min(len(by_case[c]) for c in cases)
     rng = random.Random(20261223)
-    sizes = [8, 12, 20, 32, 48]
+    sizes = [int(x) for x in (sys.argv[2].split(",") if len(sys.argv) > 2 else ["8", "12", "20", "32", "48"])]
     trials = 400
     print(f"{len(cases)} cases, {k} independent runs each at temperature 0.7, "
           f"{trials} resamples per size\n")
@@ -76,8 +76,9 @@ def main() -> int:
         out.append({"n": n, "mean_abs_delta": mean_abs,
                     "naive_false_alarm": naive / trials,
                     "noisegate_false_alarm": paired / trials, "mde": mde})
-    Path("docs/noise-floor.json").write_text(json.dumps(out, indent=2))
-    print("\nwrote docs/noise-floor.json")
+    tag = Path(sys.argv[1]).stem
+    Path(f"docs/noise-floor-{tag}.json").write_text(json.dumps(out, indent=2))
+    print(f"\nwrote docs/noise-floor-{tag}.json")
     return 0
 
 
