@@ -1,0 +1,5 @@
+{
+  "id": "replay-candidate-terse",
+  "provider": "replay",
+  "outputs": "../recorded/candidate-terse.json"
+}

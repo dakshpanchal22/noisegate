@@ -1,0 +1,5 @@
+{
+  "id": "replay-candidate-nodefs",
+  "provider": "replay",
+  "outputs": "../recorded/candidate-nodefs.json"
+}

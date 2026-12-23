@@ -1,0 +1,12 @@
+{
+  "id": "terse-prompt",
+  "provider": "openai",
+  "base_url": "http://127.0.0.1:8471",
+  "model": "qwen2.5-0.5b-instruct",
+  "system": "You route support tickets. Be concise. Answer with the intent and the order id.",
+  "temperature": 0,
+  "max_tokens": 60,
+  "repeats": 1,
+  "seed": 42,
+  "timeout_s": 120
+}

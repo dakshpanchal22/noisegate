@@ -1,0 +1,12 @@
+{
+  "id": "detailed-prompt-temp07-a",
+  "provider": "openai",
+  "base_url": "http://127.0.0.1:8471",
+  "model": "qwen2.5-0.5b-instruct",
+  "system": "You are a support ticket router. Reply with one JSON object and nothing else.\n\nThe object has exactly two keys.\n\nintent: exactly one of \"billing\", \"technical\", \"account\", \"shipping\".\n  billing = money. charges, refunds, invoices, discounts, coupons, subscriptions, payment failures.\n  technical = the product does not work. crashes, errors, slow pages, uploads, login codes, notifications, API.\n  account = the person or their access. email, name, team members, merging, deleting, permissions, saved cards.\n  shipping = the physical order. where it is, wrong or damaged item, returns, delivery address.\n\norder_id: the order number exactly as ORD-#####, or the string \"none\" if the ticket has no order number.\n\nExamples:\nTicket: my card was charged twice for ORD-55501\n{\"intent\": \"billing\", \"order_id\": \"ORD-55501\"}\n\nTicket: the app will not open on my phone\n{\"intent\": \"technical\", \"order_id\": \"none\"}\n\nTicket: where is ORD-70412, it is late\n{\"intent\": \"shipping\", \"order_id\": \"ORD-70412\"}\n\nTicket: please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"none\"}",
+  "temperature": 0.7,
+  "max_tokens": 48,
+  "repeats": 1,
+  "seed": 7,
+  "timeout_s": 120
+}

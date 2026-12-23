@@ -1,0 +1,5 @@
+{
+  "id": "replay-baseline",
+  "provider": "replay",
+  "outputs": "../recorded/baseline.json"
+}
