@@ -23,6 +23,11 @@ from dataclasses import dataclass, field
 from . import stats
 
 ALPHA = 0.05
+
+
+def _fmt_p(p: float) -> str:
+    """Never print 0.0000 for a p-value that is merely very small."""
+    return "<0.0001" if p < 0.0001 else f"{p:.4f}"
 POWER = 0.8
 
 
@@ -159,10 +164,10 @@ def compare(baseline: dict, candidate: dict, *, alpha: float = ALPHA,
             verdict_reason = "candidate scored exactly the same"
         elif p < alpha:
             verdict_reason = (f"candidate scored {delta * 100:.1f} points higher and the gain "
-                              f"is larger than noise (p={p:.4f})")
+                              f"is larger than noise (p={_fmt_p(p)})")
         else:
             verdict_reason = (f"candidate scored {delta * 100:.1f} points higher, but on "
-                              f"{n} cases that gain is not significant (p={p:.4f}); it may "
+                              f"{n} cases that gain is not significant (p={_fmt_p(p)}); it may "
                               f"be noise")
     elif abs(delta) < threshold:
         verdict = "no_regression"
@@ -172,7 +177,7 @@ def compare(baseline: dict, candidate: dict, *, alpha: float = ALPHA,
     elif p < alpha:
         verdict = "regression"
         verdict_reason = (f"drop of {abs(delta) * 100:.1f} points is larger than this suite's "
-                          f"noise (p={p:.4f})")
+                          f"noise (p={_fmt_p(p)})")
     elif abs(delta) < mde:
         verdict = "inconclusive"
         verdict_reason = (f"drop of {abs(delta) * 100:.1f} points matters, but this suite can "
@@ -183,7 +188,7 @@ def compare(baseline: dict, candidate: dict, *, alpha: float = ALPHA,
         verdict = "no_regression"
         verdict_reason = (f"drop of {abs(delta) * 100:.1f} points is large enough for this "
                           f"suite to have caught ({mde * 100:.1f} points) and is not "
-                          f"significant (p={p:.4f})")
+                          f"significant (p={_fmt_p(p)})")
 
     warnings: list[str] = []
     if n < 20:
