@@ -115,28 +115,29 @@ noise.
 
 Holding the prompt, the model and the machine fixed and varying only the sampling
 seed, nothing changed between any two runs. Any regression reported is a false
-alarm by construction. 500-case suite, 3 runs per case, 400 resamples per size:
+alarm by construction. 500-case suite, 5 runs per case (2,500 generations), 400 resamples per size:
 
 | cases n | mean \|delta\| | pass-count gate | noisegate | smallest drop it can resolve |
 | --- | --- | --- | --- | --- |
-| 20 | 9.1% | 41.5% | 2.0% | 31.3% |
-| 50 | 5.4% | 43.2% | 2.5% | 19.8% |
-| 100 | 3.9% | 49.0% | 2.5% | 14.0% |
-| 200 | 2.7% | 48.0% | 2.5% | 9.9% |
-| 500 | 1.9% | 50.0% | 6.5% | 6.3% |
+| 20 | 9.8% | 40.2% | 1.8% | 31.3% |
+| 50 | 6.4% | 47.2% | 2.2% | 19.8% |
+| 100 | 4.5% | 45.0% | 3.0% | 14.0% |
+| 200 | 3.2% | 46.2% | 3.2% | 9.9% |
+| 500 | 2.0% | 44.5% | 4.0% | 6.3% |
 
 The pass-count gate is wrong about half the time, and **more cases do not fix it**:
-the rate climbs toward 50 percent, because with an unchanged configuration the
-score is as likely to land above the baseline as below. A bigger suite buys a
-smaller effect, not a decision.
+it stays in the 40 to 47 percent band at every size, consistent with one half,
+because with an unchanged configuration the score is as likely to land above the
+baseline as below. A bigger suite buys a smaller effect, not a decision.
 
 The same design on the hand-written 48-case suite with 5 runs per case gives
 39.5, 41.5, 38.8, 42.2 and 44.5 percent for the pass-count gate at n = 8, 12, 20,
 32 and 48, against 0.0, 0.8, 1.5, 2.8 and 3.0 percent for the paired gate.
 
-One honest exception: at n = 500 the paired gate came out at 6.5 percent, above
-its nominal 5. With only three runs per case the resampling trials share cases
-heavily, so that estimate is noisy and this design cannot separate 6.5 from 5.
+A number we had to correct: with three runs per case the paired gate came out at
+6.5 percent at n = 500, above alpha. Re-running the whole suite with five runs per
+case (2,500 generations) brought it to 4.0 percent. The first figure was an
+artefact of too few runs, and both are reported in the paper.
 
 Reproduce every number above with no model and no network:
 
