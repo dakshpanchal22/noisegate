@@ -1,0 +1,650 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[a4paper,margin=0.78in,columnsep=0.26in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{url}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.05}
+
+\title{\vspace{-1.6em}\bfseries A regression gate that knows what it cannot see:\\
+measuring the false-alarm rate of pass-count evaluation gates\\ as a function of suite size}
+
+\author{Daksh Panchal\\
+\small Ganpat University, Kherva, Gujarat, India\\
+\small \texttt{dakshp5455@gmail.com}\quad
+\small \url{https://github.com/dakshpanchal22/noisegate}}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Teams that ship language-model features test them with a suite of cases, compare
+the number of passing cases before and after a change, and treat any decrease as a
+regression. On a suite of forty cases this procedure is not a test, and its error
+rate is not usually reported. We measure it. Holding the prompt, the model, the
+machine and the case set fixed, and varying only the sampling seed, we find that a
+gate which fails on any decrease reports a regression in 40.2\% to 47.2\% of
+comparisons in which nothing changed, across suite sizes from 20 to 500 cases. The
+rate does not fall as the suite grows: it stays near one half, because for an
+unchanged configuration the candidate score is as likely to land above the baseline
+as below. A paired exact test on the same generations holds its nominal 5\% rate at
+every size (1.8\% to 4.0\%). We argue that a gate should report three outcomes
+rather than two, and that every verdict should carry the minimum detectable effect
+of the suite that produced it. We release an open-source implementation and all
+generations behind these numbers. The contribution is the measurement, the
+three-outcome design, and the artifact; the statistics are long established.
+\end{abstract}
+
+\section{Introduction}
+
+Continuous integration for software has a clean contract: a test either passes or
+fails, and the failure is caused by the change under review. Evaluation of language
+model behaviour inherits the vocabulary of testing without inheriting that contract.
+A case is scored by a model that is itself stochastic; the set of cases is a sample
+from a population nobody has enumerated; and the quantity being compared is a mean
+over that sample. Under those conditions a decrease in the mean is not a failure. It
+is an observation, and whether it is evidence depends on how large it is relative to
+the noise.
+
+In practice the comparison is made as a count. A team records which cases passed
+before a change, records which pass after, and fails the build if the number went
+down. This is the behaviour of most evaluation tooling we are aware of, and it is
+also what a team does by hand in a spreadsheet when the tooling does not fit.
+
+This paper measures how often that procedure is wrong, in the one condition where
+the right answer is known in advance: when nothing has changed at all. We run the
+same prompt, against the same model, on the same machine, over the same cases,
+varying only the sampling seed. Every regression the gate reports in this setting is
+a false alarm by construction, so the frequency of those reports is the gate's
+false-positive rate, measured rather than assumed.
+
+\paragraph{Findings.} Three, in order of how much they surprised us.
+
+\begin{enumerate}
+\item A pass-count gate reports a regression in 40.2--47.2\% of comparisons where
+nothing changed (Table~\ref{tab:main}). At 500 cases the figure is 44.5\%, and the
+whole interval is consistent with one half.
+\item The rate does not improve with suite size. The mean absolute difference does
+fall, from 9.8 points at 20 cases to 2.0 points at 500, which is why larger suites
+feel better calibrated. But the probability that the difference is negative does not
+fall. A larger suite buys a smaller effect, not a decision.
+\item A paired exact test on the same generations holds its nominal rate at every
+size we measured, between 1.8\% and 4.0\% at $\alpha=0.05$.
+\end{enumerate}
+
+\paragraph{Contribution.} The statistical machinery here is not new: McNemar's test
+dates from 1947 \cite{mcnemar1947}, permutation tests and the bootstrap are older
+than this paper's authors, and the argument that small evaluation sets cannot
+support small claims has been made repeatedly and well \cite{card2020, miller2024,
+bowyer2025}. What we have not seen is a direct measurement of the false-alarm rate
+of the gate that practitioners actually deploy, as a function of the suite size they
+actually use, together with a working gate that reports what it cannot resolve. We
+contribute that measurement, a three-outcome gate design, and an artifact that
+reproduces every number here without a network connection or an API key.
+
+We also contribute a correction: an earlier version of this experiment, with three
+runs per case, produced a paired-gate false-alarm rate of 6.5\% at $n=500$, above
+nominal. Re-running with five runs per case produced 4.0\%. Section~\ref{sec:correction}
+reports both, because the first number is the reason the second experiment exists.
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Statistical treatment of evaluation results.}
+The closest body of work asks how much of a reported difference is real.
+Card et al.~\cite{card2020} examined NLP results and found that the mean reported improvement
+was frequently smaller than the effect their test sets could detect at conventional
+power, a failure of experimental design rather than of analysis. Miller~\cite{miller2024}
+gives a practical treatment of error bars for evaluation scores, including a power
+analysis for comparing two systems. Bowyer et al.~\cite{bowyer2025} argue in a position paper
+that the central limit theorem should not be relied upon below a few hundred
+datapoints, and recommend exact or resampling alternatives. Our design follows that
+recommendation directly: we use an exact test and a permutation test, and we report
+the minimum detectable effect rather than a bare mean. What these works establish is
+that the problem is real; what none of them provides is a measurement of how a
+deployed gate behaves, because a gate is a decision rule and its behaviour depends
+on the rule, not only on the statistic.
+
+The broader machine-learning literature makes the same point in other settings.
+Bouthillier et al.~\cite{bouthillier2021} show that variance from initialization, data order and
+hardware can exceed the differences between methods, and recommend reporting
+distributions rather than point estimates. Reimers and Gurevych~\cite{reimers2017} show that reporting
+score distributions changes the conclusions of sequence-tagging comparisons.
+Dietterich~\cite{dietterich1998} is the standard reference for why paired tests are the right
+tool when the same test items are used for two classifiers, and recommends McNemar's
+test for the single-run case, which is exactly the case our gate treats with an exact
+McNemar test.
+
+\paragraph{Evaluation frameworks and reporting.}
+Large-scale evaluation suites report aggregate scores over many tasks
+\cite{liang2022helm}. LLM-as-judge protocols introduce a second model into the
+measurement, with its own variance and biases \cite{zheng2023judge}; we deliberately
+exclude judged scores from the core of our gate for that reason, and discuss the
+consequence in Section~\ref{sec:threats}. On the software-engineering side, the ML
+Test Score \cite{breck2017} and the literature on hidden technical debt
+\cite{sculley2015} argue for treating model behaviour as something to be tested
+continuously; neither addresses how to decide whether a change in a test outcome is
+signal.
+
+\paragraph{Tooling.}
+Open-source evaluation tooling has converged on a common shape: a suite of cases, a
+set of assertions, a runner, and a report. promptfoo, DeepEval and the EleutherAI
+evaluation harness all follow it, and all report aggregate scores or assertion
+outcomes. OpenWave's \texttt{modeldiff} \cite{modeldiff} is the closest to what we
+build: it records outputs, compares a baseline against a candidate, and separates
+regressions from fixes and from behaviour changes. Its own documentation states the
+limit we are addressing, listing repeated runs with variance reporting as future
+work and noting that cases run sequentially with no repeated sampling to estimate
+variance. To our knowledge no widely used tool reports a confidence interval on the
+difference, a significance test, or the smallest effect its suite could detect.
+
+We therefore do not claim novelty for the statistics. We claim that the decision
+rule used in practice has a false-alarm rate near one half, that this is measurable,
+that the measurement is stable across suite sizes, and that a gate which reports
+three outcomes and its own blind spot is both implementable and more useful than one
+which reports two.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Problem statement}
+
+Let $S=\{(x_i,c_i)\}_{i=1}^{n}$ be a suite of $n$ cases, where $x_i$ is an input and
+$c_i$ is an objective check that maps a model output to $\{0,1\}$. Let
+$\theta=(\pi,m,\delta)$ be a configuration: a prompt template $\pi$, a model $m$, and
+decoding parameters $\delta$. Let $s$ be a seed. A run produces, for each case, a
+pass indicator
+\begin{equation}
+Y_i(\theta,s) \;=\; c_i\bigl(\text{model}_\theta(x_i; s)\bigr) \;\in\; \{0,1\},
+\end{equation}
+and the reported score is the mean
+$\hat{A}(\theta,s)=\tfrac1n\sum_{i=1}^n Y_i(\theta,s)$.
+
+A \emph{gate} is a function of the two runs that returns a decision in
+$\{\textsc{pass},\textsc{fail}\}$, or, in our design, in
+$\{\textsc{pass},\textsc{fail},\textsc{inconclusive}\}$. The question this paper asks
+is: when $\theta'=\theta$ and only the seed differs, how often does the gate return
+\textsc{fail}?
+
+\subsection{The pass-count gate}
+
+\begin{equation}
+G_{\mathrm{count}}(\theta,\theta') \;=\;
+\begin{cases}
+\textsc{fail} & \text{if } \hat{A}(\theta')-\hat{A}(\theta) < 0,\\
+\textsc{pass} & \text{otherwise.}
+\end{cases}
+\end{equation}
+
+Under $H_0:\theta'=\theta$, write $D=\hat{A}(\theta')-\hat{A}(\theta)$. If the two
+seeds are exchangeable and the score distribution is non-degenerate, then $D$ and
+$-D$ have the same distribution, so $\Pr[D<0]=\tfrac12\bigl(1-\Pr[D=0]\bigr)$. As $n$
+grows, $\Pr[D=0]$ falls, and the false-alarm rate approaches $\tfrac12$ from below.
+The rate is therefore not a defect of small samples that more cases will cure; it is
+the limiting behaviour. This is the prediction our experiment tests.
+
+\subsection{The paired gate}
+
+Let $Y_i=Y_i(\theta,\cdot)$ and $Y_i'=Y_i(\theta',\cdot)$ denote one draw per case for
+each configuration, on the same case set. Define the discordant counts
+\begin{equation}
+b_{01}=\#\{i: Y_i=1, Y_i'=0\},\qquad b_{10}=\#\{i: Y_i=0, Y_i'=1\},
+\end{equation}
+with $n_d=b_{01}+b_{10}$. Cases that agree in both runs carry no information about
+the direction of change and are discarded.
+
+\paragraph{Exact McNemar test (one run per configuration).} Under $H_0$ and
+exchangeability of the two configurations on each case, $b_{01}\mid n_d \sim
+\mathrm{Binomial}(n_d,\tfrac12)$. The two-sided exact $p$-value is
+\begin{equation}
+p \;=\; \min\!\left\{1,\; 2\sum_{k=0}^{\min(b_{01},b_{10})}\binom{n_d}{k}2^{-n_d}\right\}.
+\end{equation}
+No normal approximation is used; the test is exact for any $n_d$, which is why it is
+appropriate at the sample sizes evaluation suites actually have
+\cite{dietterich1998}.
+
+\paragraph{Paired permutation test (repeated runs).} With $k>1$ runs per case, let
+$\hat{y}_i$ and $\hat{y}_i'$ be the per-case pass rates and $d_i=\hat{y}_i'-\hat{y}_i$
+the per-case difference. The statistic is $T=\tfrac1n\sum_i d_i$. Under $H_0$ the two
+configurations are exchangeable on each case, so each $d_i$ is equally likely to
+carry either sign. Drawing $B$ sign vectors $\varepsilon^{(b)}\in\{-1,+1\}^n$,
+\begin{equation}
+p \;=\; \frac{1+\#\{b:\;|T^{(b)}|\ge|T|\}}{B+1},\qquad
+T^{(b)}=\frac1n\sum_i \varepsilon_i^{(b)} d_i .
+\end{equation}
+We use $B=20{,}000$. The test requires only exchangeability, not normality.
+
+\paragraph{Interval.} A percentile bootstrap over cases gives a confidence interval
+for the mean difference \cite{efron1993}: resample the $n$ per-case differences with
+replacement, recompute the mean, and take the $\alpha/2$ and $1-\alpha/2$ quantiles
+of $B=10{,}000$ resamples. The interval is reported for interpretation; the decision
+is made by the exact or permutation test.
+
+\subsection{Minimum detectable effect}
+
+For a paired design with per-case difference standard deviation $\sigma_d$, the
+smallest true difference detectable at power $1-\beta$ with two-sided level $\alpha$
+is
+\begin{equation}
+\Delta^{*} \;=\; \bigl(z_{1-\alpha/2}+z_{1-\beta}\bigr)\,\frac{\sigma_d}{\sqrt{n}},
+\label{eq:mde}
+\end{equation}
+and the number of cases needed to detect a difference $\Delta$ follows by inversion,
+$n = \bigl[(z_{1-\alpha/2}+z_{1-\beta})\sigma_d/\Delta\bigr]^2$. With binary outcomes
+$\sigma_d\le\tfrac12$, which gives the worst-case bound
+$\Delta^{*}\le (z_{1-\alpha/2}+z_{1-\beta})/(2\sqrt n)$: at $n=48$,
+$\alpha=0.05$, power $0.8$, this is 20.2 points.
+
+Equation~\eqref{eq:mde} is the only place in the gate where a normal approximation
+enters, and it is used solely to decide whether an observed difference is inside the
+suite's blind spot. The reported $p$-value never comes from it.
+
+\subsection{Three outcomes}
+
+Let $\tau$ be the smallest difference the team has declared worth acting on, and let
+$p$ be the $p$-value from the appropriate paired test. The gate returns
+\begin{equation}
+G(\theta,\theta')=
+\begin{cases}
+\textsc{pass} & \text{if } \hat{A}'-\hat{A}\ \ge\ -\tau,\\
+\textsc{fail} & \text{if } \hat{A}'-\hat{A}<-\tau \ \wedge\ p<\alpha,\\
+\textsc{inconclusive} & \text{if } \hat{A}'-\hat{A}<-\tau \ \wedge\ p\ge\alpha.
+\end{cases}
+\end{equation}
+\textsc{inconclusive} is reported together with $\Delta^{*}$, so the reader learns not
+only that the suite could not decide but how much larger it would have to be. In the
+implementation, the three outcomes map to process exit codes $0$, $1$ and $3$, so a
+team can choose whether \textsc{inconclusive} blocks a merge.
+
+\subsection{Assumptions}
+
+Each of the following is required by the corresponding piece of the method, and each
+is examined in Section~\ref{sec:threats}.
+
+\begin{enumerate}
+\item \emph{Exchangeability under $H_0$} for the permutation and McNemar tests: the
+two configurations are interchangeable on each case when nothing differs. Violated if
+one configuration sees a different case set, or if the two runs differ in something
+other than the variable under test.
+\item \emph{Independence across cases} for the variance in
+Equation~\eqref{eq:mde}. Cases drawn from a narrow template family are correlated and
+$\sigma_d$ understates the variance of the mean.
+\item \emph{Binary, mechanically checked outcomes.} The gate has nothing to say about
+free text that no check can adjudicate.
+\item \emph{A fixed decoding temperature} across the two runs, so that any difference
+in noise is not attributed to the change under test.
+\end{enumerate}
+
+\section{Experimental design}
+\label{sec:design}
+
+\paragraph{Task.} A support-triage assistant must return one JSON object per ticket
+with a routing intent (\texttt{billing}, \texttt{technical}, \texttt{account},
+\texttt{shipping}) and the order identifier, or the string \texttt{"none"} when the
+ticket has no order number. The check is an exact comparison on two JSON fields,
+performed mechanically. No judge model is involved.
+
+\paragraph{Suites.} Two. A hand-written suite of 48 cases (12 per intent), used for
+the applied demonstration in Section~\ref{sec:demo}. A generated suite of 500 cases
+(125 per intent, phrasings sampled from a per-intent pool with randomised identifiers
+and amounts), used for the size sweep. The generated suite's accuracy is not
+comparable with the hand-written suite's and is not reported; only its noise
+properties matter here.
+
+\paragraph{Model.} Qwen2.5-0.5B-Instruct, 4-bit quantised, served by
+\texttt{llama.cpp} on a single CPU core, temperature $0.7$, at most 48 generated
+tokens per case. The temperature is deliberately non-zero: at temperature zero a
+small model on a fixed prompt is nearly deterministic, which would make the
+experiment measure nothing.
+
+\paragraph{Runs.} Every case is run $k=5$ times with different seeds: 240 generations
+for the 48-case suite, 2{,}500 for the 500-case suite. All generations are committed
+in the artifact.
+
+\paragraph{Procedure.} For a target suite size $n$, we sample $n$ cases without
+replacement, and for each case draw two \emph{disjoint} run indices, one for the
+``baseline'' and one for the ``candidate''. Both come from the same configuration;
+nothing differs between them except the seed. We compute both gates on that draw and
+record their decisions. We repeat 400 times per size and report the fraction of draws
+in which each gate reported a regression. Disjointness matters: reusing the same run
+on both sides would make the two scores identical and understate the noise.
+
+\paragraph{Reference values.} $\alpha=0.05$, power $0.8$, $\tau=5$ points, 400
+resamples per size, seed 20261223 for the resampling.
+
+\section{Results}
+\label{sec:results}
+
+\begin{table*}[t]
+\centering
+\caption{False-alarm rate when nothing changed. 500-case generated suite, 5
+independent runs per case (2{,}500 generations), 400 resamples per size. Every
+``regression'' in this table is by construction a false alarm. $\Delta^{*}$ is the
+smallest true difference the suite could detect at that size, from
+Equation~\eqref{eq:mde}.}
+\label{tab:main}
+\begin{tabular}{rrrrr}
+\hline
+cases $n$ & mean $|D|$ & pass-count gate & paired gate & $\Delta^{*}$ \\
+\hline
+20  & 9.8\%  & 40.2\% & 1.8\% & 31.3\% \\
+50  & 6.4\%  & 47.2\% & 2.2\% & 19.8\% \\
+100 & 4.5\%  & 45.0\% & 3.0\% & 14.0\% \\
+200 & 3.2\%  & 46.2\% & 3.2\% & 9.9\%  \\
+500 & 2.0\%  & 44.5\% & 4.0\% & 6.3\%  \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Same procedure on the hand-written 48-case suite, 5 runs per case (240
+generations).}
+\label{tab:small}
+\begin{tabular}{rrrr}
+\hline
+$n$ & mean $|D|$ & pass-count & paired \\
+\hline
+8  & 14.9\% & 39.5\% & 0.0\% \\
+12 & 14.0\% & 41.5\% & 0.8\% \\
+20 & 10.1\% & 38.8\% & 1.5\% \\
+32 & 8.2\%  & 42.2\% & 2.8\% \\
+48 & 6.4\%  & 44.5\% & 3.0\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figure1.png}
+\caption{False-alarm rate against suite size when nothing changed, from
+Table~\ref{tab:main}. The pass-count gate does not improve with more cases; it
+remains near one half at every size. The paired gate stays at or below its nominal
+$\alpha=0.05$ throughout.}
+\label{fig:main}
+\end{figure*}
+
+Table~\ref{tab:main} and Figure~\ref{fig:main} give the central measurement. Three
+observations.
+
+\paragraph{The pass-count gate is wrong about half the time.} Across 20 to 500 cases
+the measured false-alarm rate is 40.2\% to 47.2\%, and at $n=500$ it is 44.5\%. With
+400 resamples per size the standard error of each estimate is about 2.5 points, so
+the whole interval is consistent with the $\tfrac12$ predicted in
+Section~3.2. This is not a small-sample artefact that better hygiene would remove;
+it is the behaviour of a rule that thresholds a random variable at its median.
+
+\paragraph{More cases do not help.} The mean absolute difference falls monotonically,
+from 9.8 points at $n=20$ to 2.0 points at $n=500$. This is why large suites feel
+better calibrated: the differences become small enough to ignore. But the probability
+of \emph{any} negative difference does not fall, and the gate fires on the sign, not
+the magnitude. A larger suite buys a smaller effect, not a decision.
+
+\paragraph{The paired gate holds its level.} Between 1.8\% and 4.0\% across all ten
+measurements in two suites, at $\alpha=0.05$. The paired design is more sensitive
+than two independent proportions because it conditions on the cases, discarding the
+difficulty of each case and keeping only what changed.
+
+\section{A number we had to correct}
+\label{sec:correction}
+
+Our first version of this experiment used three runs per case: 1{,}500 generations
+over the 500-case suite. At $n=500$ the paired gate produced a false-alarm rate of
+6.5\%, above its nominal 5\%, and the pass-count gate produced 50.0\%. The full
+three-run table was 41.5\%, 43.2\%, 49.0\%, 48.0\%, 50.0\% for the pass-count gate and
+2.0\%, 2.5\%, 2.5\%, 2.5\%, 6.5\% for the paired gate at $n=20,50,100,200,500$.
+
+Two things were wrong with that design. With three runs per case there are only six
+disjoint ordered run pairs, so each resampling trial reuses most of the same
+comparisons, and the trials are far from independent at $n=500$. And a 5\% rate
+estimated from a few hundred dependent trials has a wide interval; 6.5\% is not
+distinguishable from 5\% under that design.
+
+We therefore re-ran the entire 500-case suite with five runs per case, 2{,}500
+generations, which is the source of Table~\ref{tab:main}. The paired rate at $n=500$
+fell to 4.0\%. We report both numbers, and we keep the first one in the record,
+because the reason the second experiment exists is the first result, and a paper that
+quietly replaces a number teaches the reader nothing about how far to trust the rest.
+
+\section{The gate in use}
+\label{sec:demo}
+
+To show the gate on a change a team might actually make, we used the hand-written
+48-case suite at temperature $0$, one run per configuration, so the exact McNemar
+test applies. The baseline prompt specifies the two JSON keys, defines the four
+intents, and gives four worked examples; it scores 52.1\% (25/48) with this model.
+
+\begin{table}[t]
+\centering
+\caption{Six plausible prompt edits against the same baseline, 48 hand-written
+cases, one run each, $\tau=5$ points. ``Paired $p$'' is the exact McNemar test.}
+\label{tab:demo}
+\footnotesize
+\begin{tabular}{lrrrl}
+\hline
+edit & score & $\Delta$ & $p$ & verdict \\
+\hline
+terse rewrite        & 0.0\%  & $-52.1$ & $<$0.0001 & \textsc{fail} \\
+drop definitions     & 64.6\% & $+12.5$ & 0.2101    & \textsc{pass} \\
+add ``keep short''   & 62.5\% & $+10.4$ & 0.0625    & \textsc{pass} \\
+one example          & 56.2\% & $+4.2$  & 0.7539    & \textsc{pass} \\
+examples first       & 47.9\% & $-4.2$  & 0.8145    & \textsc{pass} \\
+\hline
+same config, & 47.9$\to$39.6 & $-8.3$ & 0.4807 & \textsc{inconcl.} \\
+new seed & & & & \\
+\hline
+\end{tabular}
+\end{table}
+
+Three of these rows are the argument for the design. The terse rewrite collapses the
+JSON contract: 25 cases go from pass to fail and none the other way, $p<0.0001$, and
+the build fails. The two apparent improvements, $+12.5$ and $+10.4$ points, are not
+significant; a team that shipped the shorter prompt believing it had gained twelve
+points would be shipping on noise. And the last row is a run of the identical
+configuration with a different seed: 47.9\% against 39.6\%, an 8.3 point drop
+produced by nothing, which a pass-count gate fails the build over and which the paired
+gate reports as \textsc{inconclusive} with $\Delta^{*}=24.8$ points.
+
+\section{Threats to validity}
+\label{sec:threats}
+
+\paragraph{The 500-case suite is generated.} Its tickets are sampled from a pool of
+phrasings per intent. That makes it easier than the hand-written suite and it means
+the per-case difficulty distribution is not the distribution of real support traffic.
+For the quantity measured here, the false-alarm rate, what matters is the per-case
+variance of the outcome, not the accuracy, so we expect the qualitative result to
+hold; we have not demonstrated that it does on real traffic.
+
+\paragraph{One model, one task, one machine.} All generations come from a 0.5B
+parameter model, quantised to 4 bits, on one CPU core, on a four-way
+classification-with-extraction task. A larger model with lower per-case variance
+would produce a lower pass-count false-alarm rate at small $n$, because fewer cases
+would flip. The limiting argument for one half, however, does not depend on the model:
+it depends only on the score being a non-degenerate random variable under an unchanged
+configuration. We have measured the approach to that limit on one model, not proved
+it for all.
+
+\paragraph{Temperature.} We chose $0.7$ so that runs genuinely differ. A production
+system at temperature $0$ would show fewer flips, and its pass-count gate would be
+less wrong in absolute terms; but at temperature $0$ a small model on a fixed prompt
+is nearly deterministic, and the gate's remaining errors come from sources this
+experiment does not model, such as serving nondeterminism and batching. The paired
+gate's advantage is unaffected: it is a property of the design, not of the variance.
+
+\paragraph{Dependence across resampling trials.} The trials at a given $n$ share cases
+and run pairs. The reported rates are therefore estimates from a correlated design,
+and their standard errors are larger than the binomial formula suggests. This is the
+reason we ran the second, larger-$k$ experiment rather than trusting the first.
+
+\paragraph{Independence across cases.} Equation~\eqref{eq:mde} assumes independent
+cases. Cases generated from a small phrasing pool are positively correlated, which
+inflates the true variance of the mean and makes $\Delta^{*}$ optimistic. The
+reported $\Delta^{*}$ values should be read as lower bounds on the blind spot.
+
+\paragraph{Binary outcomes only.} Every case is pass or fail. Continuous scores and
+judged scores have their own noise structure, and an LLM judge introduces a second
+model whose variance is not the variance of the system under test
+\cite{zheng2023judge}. Nothing here characterises that setting.
+
+\paragraph{The threshold $\tau$.} A team's choice of $\tau$ is a product decision,
+not a statistical one. We used 5 points throughout; a different $\tau$ changes which
+of the small differences are reported as \textsc{pass} rather than \textsc{inconclusive},
+but not the false-alarm measurement, which concerns only the sign of the difference.
+
+\paragraph{What is not claimed.} We do not claim the statistics are new, that McNemar
+or the bootstrap are improvements, or that this gate makes an underpowered suite
+adequate. It makes an underpowered suite legible.
+
+\section{Discussion}
+
+The practical implication is uncomfortable for anyone who has built a CI gate on a
+score. If the gate fires on any decrease, roughly half its failures are noise, and
+the team's response, over time, will be to stop trusting it. That is the worst
+outcome available: a check that is noisy enough to be ignored is worse than no check,
+because it consumes the credibility that a real one would need.
+
+Two changes are cheap. Report $\Delta^{*}$ next to every result: at 48 cases, this
+suite can resolve a 20 point drop at 80\% power, and a 5 point drop is invisible, which
+converts ``we improved by four points'' from a claim into an admission. And allow a
+third outcome, so that the gate can say ``I cannot tell, and here is how many cases you
+would need'' rather than forcing every difference into a verdict.
+
+There is a broader point about how evaluation results are reported in the literature
+and in product announcements. Card et al.~\cite{card2020} found that reported improvements are
+often smaller than what the test set could resolve; the same arithmetic applies to the
+weekly prompt change. The remedy is not more cases, necessarily, but stating the
+resolution of the instrument alongside the reading.
+
+\section{Artifact}
+\label{sec:artifact}
+
+The gate is implemented as \texttt{noisegate}, a zero-dependency Python package
+(3.9+) providing a suite format with six objective check types, four providers
+(recorded replay, any OpenAI-compatible local server, Ollama, and an arbitrary
+command), the exact and permutation tests above, the minimum detectable effect, a
+flakiness ledger, and a calibration command that runs one configuration against
+itself to measure its own noise floor. The three outcomes map to exit codes 0, 1 and
+3.
+
+\begin{small}
+\begin{verbatim}
+repo    github.com/dakshpanchal22/noisegate
+demo    dakshpanchal22.github.io/noisegate
+paper   paper/paper.tex, paper/paper.pdf
+\end{verbatim}
+\end{small}
+
+Reproduction requires no network, no API key and no model. The committed run files
+contain every generation:
+
+\begin{footnotesize}
+\begin{verbatim}
+python3 tools/noise_floor.py \
+  examples/support-triage-500/\
+  runs/noise-floor.json \
+  20,50,100,200,500
+
+python3 tools/noise_floor.py \
+  examples/support-triage/\
+  runs/noise-floor-k5.json \
+  8,12,20,32,48
+\end{verbatim}
+\end{footnotesize}
+
+\paragraph{Data hashes.} SHA-256, first 16 hexadecimal characters, of the committed
+files behind Tables~\ref{tab:main} and~\ref{tab:small}:
+
+\begin{footnotesize}
+\begin{verbatim}
+bf9cec61751ff86b
+  support-triage-500/suite.json
+d76de3b94ac9545a
+  support-triage-500/runs/
+  noise-floor.json
+85e929f641bc43cb
+  support-triage/suite.json
+8ca56d245f4e8519
+  support-triage/runs/
+  noise-floor-k5.json
+\end{verbatim}
+\end{footnotesize}
+
+\section{Conclusion}
+
+A gate that fails on any decrease in a pass count is wrong about half the time when
+nothing has changed, and adding cases does not fix it, because a larger suite buys a
+smaller effect rather than a decision. A paired exact test on the same generations
+holds its nominal rate, and reporting the minimum detectable effect alongside the
+verdict turns an unanswerable question into an actionable one. We have measured this
+on real model output, published the generations, and shipped a gate that reports
+three outcomes instead of two.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem[Bouthillier et al.(2021)]{bouthillier2021}
+X.~Bouthillier, P.~Delaunay, M.~Bronzi, A.~Troiani, B.~Vasiljevic, and
+P.~Vincent. Accounting for variance in machine learning benchmarks. In
+\emph{Proceedings of Machine Learning and Systems (MLSys)}, 2021.
+arXiv:2103.03098.
+
+\bibitem[Bowyer et al.(2025)]{bowyer2025}
+S.~Bowyer et al. Position: Don't use the CLT in LLM evals with fewer than a few
+hundred datapoints. In \emph{Proceedings of the 42nd International Conference on
+Machine Learning (ICML)}, PMLR vol.~267, 2025. arXiv:2503.01747.
+
+\bibitem[Breck et al.(2017)]{breck2017}
+E.~Breck, S.~Cai, E.~Nielsen, M.~Salib, and D.~Sculley. The ML test score: a rubric
+for ML production readiness and technical debt reduction. In \emph{IEEE
+International Conference on Big Data}, 2017.
+
+\bibitem[Card et al.(2020)]{card2020}
+D.~Card, P.~Henderson, U.~Khandelwal, R.~Jia, K.~Mahowald, and D.~Jurafsky. With
+little power comes great responsibility. In \emph{Proceedings of EMNLP}, 2020.
+
+\bibitem[Dietterich(1998)]{dietterich1998}
+T.~G. Dietterich. Approximate statistical tests for comparing supervised
+classification learning algorithms. \emph{Neural Computation},
+10(7):1895--1923, 1998.
+
+\bibitem[Efron and Tibshirani(1993)]{efron1993}
+B.~Efron and R.~J. Tibshirani. \emph{An Introduction to the Bootstrap}. Chapman and
+Hall, 1993.
+
+\bibitem[Liang et al.(2022)]{liang2022helm}
+P.~Liang et al. Holistic evaluation of language models. arXiv:2211.09110, 2022.
+
+\bibitem[McNemar(1947)]{mcnemar1947}
+Q.~McNemar. Note on the sampling error of the difference between correlated
+proportions or percentages. \emph{Psychometrika}, 12(2):153--157, 1947.
+
+\bibitem[Miller(2024)]{miller2024}
+E.~Miller. Adding error bars to evals: a statistical approach to language model
+evaluations. arXiv:2411.00640, 2024.
+
+\bibitem[OpenWave India(2026)]{modeldiff}
+OpenWave India. \texttt{modeldiff}: regression testing for local AI.
+PyPI package \texttt{openwave-modeldiff}, version 0.2.0, 2026. Limitations and
+roadmap sections.
+
+\bibitem[Reimers and Gurevych(2017)]{reimers2017}
+N.~Reimers and I.~Gurevych. Reporting score distributions makes a difference:
+performance study of LSTM-networks for sequence tagging. In \emph{Proceedings of
+EMNLP}, 2017.
+
+\bibitem[Sculley et al.(2015)]{sculley2015}
+D.~Sculley et al. Hidden technical debt in machine learning systems. In
+\emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2015.
+
+\bibitem[Zheng et al.(2023)]{zheng2023judge}
+L.~Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. In
+\emph{NeurIPS Datasets and Benchmarks Track}, 2023.
+
+\end{thebibliography}
+
+\end{document}
