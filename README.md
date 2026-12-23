@@ -111,6 +111,42 @@ Baseline 52.1%. The two "improvements" at the top are not significant. A team th
 shipped the no-definitions prompt believing it had won 12 points would be shipping on
 noise.
 
+## The experiment: how often is a pass-count gate wrong?
+
+Holding the prompt, the model and the machine fixed and varying only the sampling
+seed, nothing changed between any two runs. Any regression reported is a false
+alarm by construction. 500-case suite, 3 runs per case, 400 resamples per size:
+
+| cases n | mean \|delta\| | pass-count gate | noisegate | smallest drop it can resolve |
+| --- | --- | --- | --- | --- |
+| 20 | 9.1% | 41.5% | 2.0% | 31.3% |
+| 50 | 5.4% | 43.2% | 2.5% | 19.8% |
+| 100 | 3.9% | 49.0% | 2.5% | 14.0% |
+| 200 | 2.7% | 48.0% | 2.5% | 9.9% |
+| 500 | 1.9% | 50.0% | 6.5% | 6.3% |
+
+The pass-count gate is wrong about half the time, and **more cases do not fix it**:
+the rate climbs toward 50 percent, because with an unchanged configuration the
+score is as likely to land above the baseline as below. A bigger suite buys a
+smaller effect, not a decision.
+
+The same design on the hand-written 48-case suite with 5 runs per case gives
+39.5, 41.5, 38.8, 42.2 and 44.5 percent for the pass-count gate at n = 8, 12, 20,
+32 and 48, against 0.0, 0.8, 1.5, 2.8 and 3.0 percent for the paired gate.
+
+One honest exception: at n = 500 the paired gate came out at 6.5 percent, above
+its nominal 5. With only three runs per case the resampling trials share cases
+heavily, so that estimate is noisy and this design cannot separate 6.5 from 5.
+
+Reproduce every number above with no model and no network:
+
+```bash
+python3 tools/noise_floor.py examples/support-triage-500/runs/noise-floor.json 20,50,100,200,500
+python3 tools/noise_floor.py examples/support-triage/runs/noise-floor-k5.json 8,12,20,32,48
+```
+
+The paper is in `paper/`: `paper/paper.md`, and `paper/noisegate-paper.pdf`.
+
 ## How the verdict is reached
 
 1. Each case is run against both configurations on the same inputs.
