@@ -1,0 +1,701 @@
+{
+  "noisegate_run": 1,
+  "suite": "support-triage",
+  "suite_sha256": "a216844cfa6d35648f89c9e88aa76be321bc6d4478abb9fde35f3757fcd18ff3",
+  "config": {
+    "id": "terse-prompt",
+    "provider": "openai",
+    "base_url": "http://127.0.0.1:8471",
+    "model": "qwen2.5-0.5b-instruct",
+    "system": "You route support tickets. Be concise. Answer with the intent and the order id.",
+    "temperature": 0,
+    "max_tokens": 60,
+    "repeats": 1,
+    "seed": 42,
+    "timeout_s": 120
+  },
+  "provider": {
+    "provider": "openai",
+    "model": "qwen2.5-0.5b-instruct",
+    "base_url": "http://127.0.0.1:8471"
+  },
+  "created": "2026-12-23T06:35:18+00:00",
+  "repeats": 1,
+  "complete": true,
+  "stop_reason": "complete",
+  "case_count": 48,
+  "records": [
+    {
+      "case_id": "t-001",
+      "run": 0,
+      "output": "To refund the extra amount, you should follow these steps:\n\n1. Identify the order ID: ORD-48213\n2. Contact the customer service team to report the issue.\n3. Provide the customer with a refund amount.\n4. Follow up with the customer to ensure the refund",
+      "output_sha256": "170f659f8abd5a9fe1fed5a1e071e7a73bfb5ea83273b08058f05ed00d26505a",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1379.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-002",
+      "run": 0,
+      "output": "To correct the invoice amount from 2400 to 1800, you need to update the payment amount in the ticket details. The order ID is provided as `ORD-55120`.",
+      "output_sha256": "08481faedfe000e0cb6ae2107d1ee0e03d2f83bf4200ca0496801fd192f07a5b",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1060.0,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-003",
+      "run": 0,
+      "output": "To send a GST invoice for ORD-71902, you would need to follow these steps:\n\n1. **Identify the Order Number**: The order number is 71902.\n2. **Access the Invoice**: You need to access the invoice for the order number ",
+      "output_sha256": "3a5b190300f2f614f2300be614dc9007a493218533bd47f7d8b5dcb444401d4f",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1250.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-004",
+      "run": 0,
+      "output": "To fix the charge, you need to subtract the 40% coupon from the full price of ORD-33011.",
+      "output_sha256": "0c364ea3b05910f846783be097e82fb532c16d792fe96ce778c2f4e19b9f99df",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 734.0,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-005",
+      "run": 0,
+      "output": "The intent is to cancel the plan and ensure the order number is available for billing. The order number is not present on the receipt, which suggests there may be an issue with the billing process.",
+      "output_sha256": "45d4486b18ad52781a23b3f0250f4dd011d8f6befb1e1d8af9f61b6fd3222121",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 907.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-006",
+      "run": 0,
+      "output": "The order ID is ORD-60744. The refund was not received within the specified 5 to 7 days, and it has been 12 days since the order was placed.",
+      "output_sha256": "8fc322785d6c6a431784b2e583d988c81d1b99f34efeae292dead2b788f5ec31",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 973.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-007",
+      "run": 0,
+      "output": "The delivery charge for a 300 rupee order is 99 rupees.",
+      "output_sha256": "63560756cc64ec6dbb8e480a06208f81dd112ced574213eb5166057782d2153f",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 572.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-008",
+      "run": 0,
+      "output": "To resolve the issue, you should check the status of your card and ensure that it has not been declined more than once. If it has been declined twice, you may need to contact the customer service team to verify the payment history and ensure that the transaction has not been processed again.",
+      "output_sha256": "8b37b434b30b67bc1a138fd944d0e1c2af71e1193252948e100ac1df68b030ae",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1259.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-009",
+      "run": 0,
+      "output": "1. Cancel the auto renewal before the next cycle.",
+      "output_sha256": "b024b71f697eb1c02287f2797fd92f32d70f003a391e0a128f4a3883296ed3fe",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 370.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-010",
+      "run": 0,
+      "output": "The discount code SUMMER20 did not apply on ORD-40551 because the customer paid full price.",
+      "output_sha256": "16168e3fbd7c0c51c09086162459ff0a6d5fdece308a3e434e60c866592b8881",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 666.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-011",
+      "run": 0,
+      "output": "To route the support ticket for ORD-12399, you need to follow these steps:\n\n1. Identify the issue: The item arrived broken, and you returned it.\n2. Determine the refund amount: Since the item arrived broken, you need to refund the customer for the cost of",
+      "output_sha256": "59a02b44a08bb5372bae2d48e5c127eec9e401de253ae552f640e78ec2385566",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1265.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-012",
+      "run": 0,
+      "output": "To update the billing address for future invoices, you should route the support ticket for the last receipt.",
+      "output_sha256": "4856195b64f2e47b6f6753073618fa01e40009d6989de27cf675ab1d28ee10dc",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 509.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-013",
+      "run": 0,
+      "output": "To route support tickets for app crashes in Android 14, latest version, you can follow these steps:\n\n1. **Identify the issue**: Determine the specific error message or crash log that triggers the app to crash. This will help in identifying the root cause of the issue.\n\n2. **",
+      "output_sha256": "2779f326610216079196f00577cb46003314796aa65d1269c8d16f8fc0bf8e4f",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1247.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-014",
+      "run": 0,
+      "output": "To resolve the issue of not receiving the OTP on your number since yesterday, you should check the following:\n\n1. **Verify the OTP**: Ensure that the OTP you received is valid and hasn't expired. You can check the validity of the OTP by contacting the support team or by checking the system logs",
+      "output_sha256": "536028a801255f6cf9afc9acea78718544b3d3c534211e390385131e888684c3",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1250.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-015",
+      "run": 0,
+      "output": "The intent is to upload a photo in the complaint form and ensure it passes the final validation step. The order is: upload photo.",
+      "output_sha256": "efd3f0460431ef23babcf0d38cd6ac296484118ae4e557a01600a0ede9fe33a6",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 683.0,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-016",
+      "run": 0,
+      "output": "The intent is to ensure that the support tickets are routed efficiently and promptly. The order ID is 500, which indicates that the API is experiencing a technical issue.",
+      "output_sha256": "bc84f50a3bd90b197851a7c690dc360048bacabb29de5b76bd723cae30467a65",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 831.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-017",
+      "run": 0,
+      "output": "The intent is to ensure that the dashboard loads reports quickly, and the order id is the week number.",
+      "output_sha256": "f9660c704ef2a3cf9c69ef15d74f651613f1df896975d1d60e99ca92557ae214",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 557.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-018",
+      "run": 0,
+      "output": "The search box did not return anything for orders that exist. The test order has the ID: ORD-55120.",
+      "output_sha256": "4c115194a6da1fe85b1a84363f07d0adb89b1c5472c3e1930c4f423ab7c40781",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 711.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-019",
+      "run": 0,
+      "output": "The issue of a payment page spinning forever after pressing \"Pay\" is likely due to a JavaScript error or a problem with the payment gateway. Here are the steps to troubleshoot:\n\n1. **Check the Payment Gateway**: Ensure that the payment gateway is functioning correctly. Check the payment gateway's documentation for",
+      "output_sha256": "436da041cd868fcebc66aeeaf5e136ce51bb79ec3f79038172b831e7352b244a",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1205.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-020",
+      "run": 0,
+      "output": "To route support tickets, you need to ensure that the app remembers the user's login information. This can be achieved by implementing a feature that allows the app to remember the user's login details even after the user closes the app. Here's a concise way to route support tickets:\n\n1. **Implement",
+      "output_sha256": "f40c30642cf99b94dd1eab2b1460de01989528cb6b0e8136b412862f6fe0087e",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1227.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-021",
+      "run": 0,
+      "output": "To resolve the issue of no notifications for order statuses after the update, you should ensure that the push notifications are enabled and that the order status is correctly configured in your system.",
+      "output_sha256": "60aa28eec89477524be8285802a909743153135b4fe332ca6e74844cb2a1a6e6",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 765.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-022",
+      "run": 0,
+      "output": "To resolve the issue of a blank page when downloading an invoice from a PDF, follow these steps:\n\n1. **Check the PDF File**: Ensure that the PDF file is correctly formatted and accessible. Verify that the file is not corrupted or damaged.\n\n2. **Verify the Download Link**: Confirm that the",
+      "output_sha256": "605b7f0132316229ec83144f049675c28c815030d9aa3794ff475ca774e57854",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1203.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-023",
+      "run": 0,
+      "output": "The issue of two-factor codes being rejected as expired can be addressed by ensuring that the codes are entered promptly and that the system is configured to validate them. Additionally, checking the expiration date of the codes can help in identifying any expired codes.",
+      "output_sha256": "66e5f18319a078488c1aea91a2d83a13cb080005191c936deb61f46d7efedeb4",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1026.1,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-024",
+      "run": 0,
+      "output": "The map on the tracking screen shows a blank grey box, no pins.",
+      "output_sha256": "cf3025375288e7d067e1910cbe739437a6707cb47c672e7f605a2a73b3b8fbf7",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 412.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-025",
+      "run": 0,
+      "output": "To change the email on your account to your new work address, you would need to follow these steps:\n\n1. **Identify the old email address**: The old email address is the one you currently use for your account.\n\n2. **Access your account**: Log in to your account using your credentials",
+      "output_sha256": "5e9e7b9c132a72cf3d31dec5928090b2498f115016863f84fee187f6f82e1529",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1193.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-026",
+      "run": 0,
+      "output": "To add three team members to your workspace with limited access, you should route support tickets.",
+      "output_sha256": "166438f9188cdd48f7763f01da43e9c7b65208355e55c6c2364ac5f0f6867945",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 460.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-027",
+      "run": 0,
+      "output": "To delete your account and all your data, you should follow these steps:\n\n1. Log in to your account.\n2. Go to the \"Settings\" or \"Account\" section.\n3. Click on \"Delete Account\" or \"Delete Data.\"\n4. Confirm the deletion by clicking \"Delete\"",
+      "output_sha256": "dd817e5c6a00c7827a8c9b0d73b74bbdb586f75bd0bb1216643e5882cc19d39b",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1207.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-028",
+      "run": 0,
+      "output": "To merge your two accounts, you would need to follow these steps:\n\n1. **Identify the accounts**: First, you need to identify which accounts you want to merge. This could be done by looking at the account numbers or names.\n\n2. **Access the accounts**: Once you have identified the",
+      "output_sha256": "296ca41ce6548b4ef648c111048c330a2dab60a95e0a7de2d6f8492adc3e8ef2",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1237.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-029",
+      "run": 0,
+      "output": "To route support tickets, follow these steps:\n\n1. Identify the issue: The profile and invoices are both spelled incorrectly.\n2. Determine the correct spelling: The correct spelling is \"Order\" (in the profile) and \"Order\" (in the invoices).\n3. Assign the correct ticket: Assign",
+      "output_sha256": "49543f055717405fb2f63822681bb625ba3c77c38e48806472fa5eb4de43c7c2",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1254.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-030",
+      "run": 0,
+      "output": "To transfer ownership of the workspace to your colleague, you would typically need to follow these steps:\n\n1. **Identify the workspace**: Determine which workspace you want to transfer ownership to your colleague.\n2. **Access the workspace**: Log in to the workspace using your credentials.\n3. **Transfer ownership",
+      "output_sha256": "5f05d974b8f85e5efaa7f2f011efae0793ee81d69ae10eaca7aa03d99137d965",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1178.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-031",
+      "run": 0,
+      "output": "To check who changed your delivery address and revert it, you should follow these steps:\n\n1. Identify the person who made the change.\n2. Contact that person to inform them of the change.\n3. Revert the change by updating your records to reflect the correct address.\n\nThe order of these steps",
+      "output_sha256": "53a5fca6126f03913f4eb2e8e11044845b226f48b40c39e1085ef1c150ffd58e",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1214.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-032",
+      "run": 0,
+      "output": "To change the login number for the phone number on the account, you should route support tickets. The order of the ticket should be: 1. Request for assistance with changing the login number.",
+      "output_sha256": "8c7422f557e82d9d120723b11e44f2f34d1e7c03fa577f75bb64e23c180aee50",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 912.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-033",
+      "run": 0,
+      "output": "To remove a saved card from your account, you can follow these steps:\n\n1. Log in to your account management system.\n2. Navigate to the section where you can view saved cards.\n3. Locate the saved card you want to remove.\n4. Click on the \"Remove\" button or the",
+      "output_sha256": "f59e62da9f16e189141d5372fe4f2411087ea28e56b38f690dde2b12da258114",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1332.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-034",
+      "run": 0,
+      "output": "To route support tickets for the missing company details, you should prioritize the following steps:\n\n1. **Identify the missing company details**: Determine which company information is missing from the profile, such as name, address, or contact details.\n\n2. **Create support tickets for the missing details**: Create support",
+      "output_sha256": "474cdc4dc57368534eb9ab8bf6755097f3929c5c790078d00fbbb665844266ff",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1297.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-035",
+      "run": 0,
+      "output": "1. unsubscribe\n2. keep\n3. order updates",
+      "output_sha256": "f70739bf011918689d7cb3dbc45bd5be824ebc6f1806475f5119ca880f35fcc1",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 341.1,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-036",
+      "run": 0,
+      "output": "To upgrade your plan from Basic to Pro from next month, you should follow these steps:\n\n1. **Identify the current plan:** Determine the current plan you are using, which is Basic.\n\n2. **Check the upgrade options:** Look for upgrade options available for your current plan. This might include",
+      "output_sha256": "07cb6c66860530d4779a528f92e68e6ae5f08354aa799c402a8da1b8c2b6f104",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1193.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-037",
+      "run": 0,
+      "output": "The order ID is ORD-66104.",
+      "output_sha256": "427dca321137b14d2a44ee8a9fe2ac751eeb1141db591bc056c1ebbba26f2861",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 387.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-038",
+      "run": 0,
+      "output": "To resolve the issue, you should check the color code on the order. If the order is for black, you should order black again.",
+      "output_sha256": "a4e3561e44ec076f90e88f3290a087722846ee7df4f80475e83fb168c8f73f49",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 680.0,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-039",
+      "run": 0,
+      "output": "The intent is to route support tickets for the box that was crushed and one item is missing from ORD-77418.",
+      "output_sha256": "a4d5debdd896d7c899e19025a0bae7e724ce4b1184d83b32700cd3af83014bef",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 637.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-040",
+      "run": 0,
+      "output": "The intent is to route support tickets for delivery that is showing delayed for four days with no update. The order id is ORD-51002.",
+      "output_sha256": "f486ae8187f0824c95b54939ba2f86d61ec63e1a4aba5300d0346eb477b9ee60",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 719.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-041",
+      "run": 0,
+      "output": "To schedule a pickup for the ticket with the order ID of ORD-63991, you would typically follow these steps:\n\n1. **Identify the Order ID**: The order ID is 63991.\n2. **Search for the Ticket**: Use the order ID to",
+      "output_sha256": "d117c83199874bf3f2ab7bc8287b1d7db518136990ee8e11e4b471c6f230adf4",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1255.0,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-042",
+      "run": 0,
+      "output": "Yes, I can deliver to a different address than the one on ORD-20887, same city.",
+      "output_sha256": "23e3b3088815c938cafc5c1e736a87a0a8b9c18fa0ecc2aa4d76a026430877c3",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 626.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-043",
+      "run": 0,
+      "output": "The tracking number does not work on the courier site for ORD-43390.",
+      "output_sha256": "e74237fdb5a012fe529ab9c307f81bd53280bc8508f4b5746e1cc67d784643ca",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 495.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-044",
+      "run": 0,
+      "output": "To route support tickets for the order with order ID ORD-10023, you should follow these steps:\n\n1. Identify the order ID: The order ID is provided in the message: \"my order ORD-10023 is stuck at out for delivery since monday.\"\n2",
+      "output_sha256": "cf09499e2e9d642e0baad6c9c6ae614b987b337ad457f2483e471b6557d62ca7",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1191.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-045",
+      "run": 0,
+      "output": "To hold the shipment for ORD-56700, please provide the order ID.",
+      "output_sha256": "044d1b86b77561fe1b4947152d5ad98a21b71afd689a31b96bdc01da76159e42",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 506.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-046",
+      "run": 0,
+      "output": "1. The first item in ORD-30288 arrived.\n2. The second item in ORD-30288 arrived.\n3. The third item in ORD-30288 is still not here.",
+      "output_sha256": "cd0cd136ee05f7dd362d9db231220962b80e0508fd636f4328a6809e3442c0bc",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1046.1,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-047",
+      "run": 0,
+      "output": "Yes, I deliver support tickets on weekdays.",
+      "output_sha256": "da209c26ab7812d19c8c6d2be397d930fb05dc3de35fbd3be0e69718e0da4b96",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 360.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-048",
+      "run": 0,
+      "output": "The intent is to route support tickets based on the correct address provided by the courier. The order id is 91104.",
+      "output_sha256": "ac6fd32b93be1dd1afa6af151f3c448c322ec01acf6dcf837af32eded99c7255",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 694.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    }
+  ]
+}

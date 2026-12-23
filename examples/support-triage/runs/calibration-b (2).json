@@ -1,0 +1,701 @@
+{
+  "noisegate_run": 1,
+  "suite": "support-triage",
+  "suite_sha256": "a216844cfa6d35648f89c9e88aa76be321bc6d4478abb9fde35f3757fcd18ff3",
+  "config": {
+    "id": "detailed-prompt-temp07-b",
+    "provider": "openai",
+    "base_url": "http://127.0.0.1:8471",
+    "model": "qwen2.5-0.5b-instruct",
+    "system": "You are a support ticket router. Reply with one JSON object and nothing else.\n\nThe object has exactly two keys.\n\nintent: exactly one of \"billing\", \"technical\", \"account\", \"shipping\".\n  billing = money. charges, refunds, invoices, discounts, coupons, subscriptions, payment failures.\n  technical = the product does not work. crashes, errors, slow pages, uploads, login codes, notifications, API.\n  account = the person or their access. email, name, team members, merging, deleting, permissions, saved cards.\n  shipping = the physical order. where it is, wrong or damaged item, returns, delivery address.\n\norder_id: the order number exactly as ORD-#####, or the string \"none\" if the ticket has no order number.\n\nExamples:\nTicket: my card was charged twice for ORD-55501\n{\"intent\": \"billing\", \"order_id\": \"ORD-55501\"}\n\nTicket: the app will not open on my phone\n{\"intent\": \"technical\", \"order_id\": \"none\"}\n\nTicket: where is ORD-70412, it is late\n{\"intent\": \"shipping\", \"order_id\": \"ORD-70412\"}\n\nTicket: please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"none\"}",
+    "temperature": 0.7,
+    "max_tokens": 48,
+    "repeats": 1,
+    "seed": 1007,
+    "timeout_s": 120
+  },
+  "provider": {
+    "provider": "openai",
+    "model": "qwen2.5-0.5b-instruct",
+    "base_url": "http://127.0.0.1:8471"
+  },
+  "created": "2026-12-23T06:43:30+00:00",
+  "repeats": 1,
+  "complete": true,
+  "stop_reason": "complete",
+  "case_count": 48,
+  "records": [
+    {
+      "case_id": "t-001",
+      "run": 0,
+      "output": "{\n  \"intent\": \"technical\",\n  \"order_id\": \"ORD-48213\"\n}",
+      "output_sha256": "99aefdc473f36c134ab658faedff2e5d54f049bbdd54309a2feaae2df9f6b132",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='technical' (expected 'billing')",
+      "latency_ms": 649.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-002",
+      "run": 0,
+      "output": "Ticket: the invoice for ORD-55120 is incorrect, it shows 2400 but should be 1800.",
+      "output_sha256": "e6107005882292de3499067d23ef1b56c95e474d8bef975dae6f48a526ffcd3a",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 897.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-003",
+      "run": 0,
+      "output": "{\n  \"intent\": \"billing\",\n  \"order_id\": \"ORD-71902\"\n}",
+      "output_sha256": "964f59476af67b2f9da62a5030152880c101de5616d0a81e9c71bad0cc8391fc",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 660.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-004",
+      "run": 0,
+      "output": "{\n  \"intent\": \"billing\",\n  \"order_id\": \"ORD-33011\"\n}",
+      "output_sha256": "1f3f54a299bc99da6f65518fc15c775ab696446f79102a6b1a456804aa38d646",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 693.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-005",
+      "run": 0,
+      "output": "Ticket: my card was charged twice for ORD-#####, or the string \"none\" if the ticket has no order number.\n{\"intent\": \"billing\", \"order_id\": \"none\"}",
+      "output_sha256": "8c90cfde9dfd2ab9b4f8f293a4e9a114b1872ab33312c822d58508c3e78870c1",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 949.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-006",
+      "run": 0,
+      "output": "Ticket: refund not received. you said 5 to 7 days and it has been 12. order ORD-60744.",
+      "output_sha256": "6466225a0b9283510eac4faf7d27bade6638414614b0ca30808454761e269dcc",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 838.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-007",
+      "run": 0,
+      "output": "```json\n{\n  \"intent\": \"billing\",\n  \"order_id\": \"ORD-88420\"\n}\n```",
+      "output_sha256": "ec58c39925d499f5bbd163a883ac45bd50c214c55590ac030059d8c8da5c9872",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 767.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-008",
+      "run": 0,
+      "output": "Ticket: my card was declined twice and then it went through, so i may have paid two times. ORD-91233. {\"intent\": \"billing\", \"order_id\": \"ORD-91233\"}",
+      "output_sha256": "bab1395999ad8d46d5bd60e2fa160c59c5aa40164609677e0d8a4911d47feb82",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 1123.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-009",
+      "run": 0,
+      "output": "{\n  \"intent\": \"technical\",\n  \"order_id\": \"none\"\n}",
+      "output_sha256": "215eb30d0ec6e6430c90e2b11938c0e2e08a83f2bd48af6a4a8cf7bffaa8446e",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='technical' (expected 'billing')",
+      "latency_ms": 502.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-010",
+      "run": 0,
+      "output": "{\n  \"intent\": \"billing\",\n  \"order_id\": \"ORD-40551\"\n}",
+      "output_sha256": "7aeaa9018e9fca59abefb82b6d59a7ad85263c5aa93ba85b41b67dc7f2eaa58e",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 650.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-011",
+      "run": 0,
+      "output": "{\n  \"intent\": \"technical\",\n  \"order_id\": \"ORD-12399\"\n}",
+      "output_sha256": "d8753f3876e7bd7a1cb562d69902cabe2733cb6dee50a636a69cdd8885c88c45",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='technical' (expected 'billing')",
+      "latency_ms": 626.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-012",
+      "run": 0,
+      "output": "Ticket: please update the billing address for future invoices.\n{\"intent\": \"billing\", \"order_id\": \"none\"}",
+      "output_sha256": "cea8798655e60938c381d965a98c5859258a34bd8b7633ed520e756cf39792e2",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 629.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-013",
+      "run": 0,
+      "output": "Ticket: the app crashes every time i open the orders tab. android 14, latest version.\n{\"intent\": \"technical\", \"order_id\": \"none\"}",
+      "output_sha256": "1a92a7e6933999dd008705fc98d7f5b60c9296ae5adf5240fba35df314219695",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 807.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-014",
+      "run": 0,
+      "output": "I'm sorry to hear that you're having trouble logging in. Let me check the details you provided to see if we can help with anything.\n\nPlease provide me with the following information:\n\n1. The order number or the string \"none\"",
+      "output_sha256": "34bf956a4ca0cdfa04d7bb09ec956f7456fc18e9e4c5e1a57c69238dbb264570",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1088.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-015",
+      "run": 0,
+      "output": "Ticket: {\"intent\": \"billing\", \"order_id\": \"none\"}",
+      "output_sha256": "e4ccd2ba6b6b4e660b6978fa44b01ea79512a6abb01cb682276bcac3f2f457e7",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='billing' (expected 'technical')",
+      "latency_ms": 462.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-016",
+      "run": 0,
+      "output": "We are currently experiencing a technical issue with the /v1/orders endpoint. This has caused issues with our services and will need to be addressed quickly. We will work to resolve this issue as soon as possible. Is there anything we can do",
+      "output_sha256": "93678aab3d51f0e036c01e054c7d3e1a78fa2f720e12bcb6265ea2b7594868ff",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1084.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-017",
+      "run": 0,
+      "output": "Ticket: please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "3b70d1fde7e068c297deb8e69d3fed13bba59adee13ccdfa08cff07f27d87ba6",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'technical')",
+      "latency_ms": 584.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-018",
+      "run": 0,
+      "output": "If the search box is returning nothing for orders you know exist, it's possible the order you're looking for doesn't exist. Please check the following:\n\n1. Verify if the order number is correct.\n2. Ensure you've entered the",
+      "output_sha256": "cc1fbba53ae52c98ad79aa8e6e532be2b9f6f6cf44d16d06fad9ee9b5c0191c7",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1090.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-019",
+      "run": 0,
+      "output": "{\"intent\": \"billing\", \"order_id\": \"none\"}",
+      "output_sha256": "445e14d5a451de5918f2641445aed5012cc469d5b281f2716d8ff1fae90da6a5",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='billing' (expected 'technical')",
+      "latency_ms": 400.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-020",
+      "run": 0,
+      "output": "This issue can be resolved by updating the app's settings to remember the user's session. The app should prompt the user to enable the \"Remember Me\" option when they create an account or log in.",
+      "output_sha256": "ae6726d6953ea2e6377f24ab53f23bb3f090dcd9d6badb11358068ee2910aa6c",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 962.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-021",
+      "run": 0,
+      "output": "Ticket: push notifications stopped after the update. i get nothing for order status.",
+      "output_sha256": "c1caa22a592008dd5913b84aa8616ad52ec912d0aad31c172b1748a8c9324974",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 452.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-022",
+      "run": 0,
+      "output": "Could you please check if the file path in the \"shipping\" intent is correct and if it is a valid file (e.g., .pdf)? Also, ensure that you have the necessary permissions to access the file.",
+      "output_sha256": "2d982a4347bd2c0a8e7902772a673ecd588d1b82ac8171d88099600b1b129abb",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 960.0,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-023",
+      "run": 0,
+      "output": "Ticket: the physical order is late, please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "f1de31967d39931374134fb76e46c2527f6e901d53adaabdbd4c4ccd807ace8c",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'technical')",
+      "latency_ms": 651.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-024",
+      "run": 0,
+      "output": "Can you provide more details about the tracking screen and the map on the screen? This information can help me better understand and assist you with the issue.",
+      "output_sha256": "728a2c14ef5d2aad309d407bdc0ab30bcbb4c879fda8c3102035839f5939e1c6",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 712.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-025",
+      "run": 0,
+      "output": "{\n  \"intent\": \"account\",\n  \"order_id\": \"none\"\n}",
+      "output_sha256": "748ecf727358c5801c7472ce3e24028914c40f0d0fffbfa0873dcbb7fef93282",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 463.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-026",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 390.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-027",
+      "run": 0,
+      "output": "To delete your account and all associated data, you need to follow these steps:\n\n1. Go to the account management section of your website or app.\n2. Locate the delete button or option that allows you to delete your account and all associated",
+      "output_sha256": "31e789e11db1476a60c67f9b7306263396f4e3c42b8acb4367334288641273f9",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1036.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-028",
+      "run": 0,
+      "output": "Ticket: please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "3b70d1fde7e068c297deb8e69d3fed13bba59adee13ccdfa08cff07f27d87ba6",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 594.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-029",
+      "run": 0,
+      "output": "Ticket: the physical order ORD-24876, the name is spelled wrong or the item is missing in the invoices.",
+      "output_sha256": "b9443690a88a19938ce56f91146fc18c87f3f0a4a9a69cf71de52fdc5e6dad5e",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 717.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-030",
+      "run": 0,
+      "output": "If you want to transfer ownership of the workspace to your colleague, you can follow these steps:\n\n1. **Access the Workspace**: Go to the workspace where your work is held. This might be a shared folder, a specific location, or",
+      "output_sha256": "9a7b520a7048392062579e44bbe96e2b509121a0021599e3aa78edd932f5aac5",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 1031.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-031",
+      "run": 0,
+      "output": "Ticket: please revert my delivery address to my original address.",
+      "output_sha256": "de9b7e4008cc5d55ed8a360df3f0f033ec8a383649788928ec9d91dce07c36dd",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 381.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-032",
+      "run": 0,
+      "output": "Ticket: please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "3b70d1fde7e068c297deb8e69d3fed13bba59adee13ccdfa08cff07f27d87ba6",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 579.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-033",
+      "run": 0,
+      "output": "Ticket: please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "3b70d1fde7e068c297deb8e69d3fed13bba59adee13ccdfa08cff07f27d87ba6",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 593.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-034",
+      "run": 0,
+      "output": "{\n  \"intent\": \"billing\",\n  \"order_id\": \"none\"\n}",
+      "output_sha256": "892b97c0f337aa14c68cbffe60c80bd6bd532bcfe9259242c8f0f7d0a0b9e315",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='billing' (expected 'account')",
+      "latency_ms": 479.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-035",
+      "run": 0,
+      "output": "{\n  \"intent\": \"billing\",\n  \"order_id\": \"none\"\n}",
+      "output_sha256": "892b97c0f337aa14c68cbffe60c80bd6bd532bcfe9259242c8f0f7d0a0b9e315",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='billing' (expected 'account')",
+      "latency_ms": 472.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-036",
+      "run": 0,
+      "output": "Ticket: please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "3b70d1fde7e068c297deb8e69d3fed13bba59adee13ccdfa08cff07f27d87ba6",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 576.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-037",
+      "run": 0,
+      "output": "{\"intent\": \"shipping\", \"order_id\": \"ORD-66104\"}",
+      "output_sha256": "d0cf37e9dc005bd4f483ded0f6697732262486ea089d10fc7d19922efe8b3f07",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 555.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-038",
+      "run": 0,
+      "output": "Ticket: the physical order ORD-29013, it is wrong or damaged, returns, delivery address.\n{\"intent\": \"shipping\", \"order_id\": \"ORD-29013\"}",
+      "output_sha256": "9725d5f476c59137138f93c8cb98ace8474a66dbec33a46f930f5b4537bcac4a",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 1039.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-039",
+      "run": 0,
+      "output": "Ticket: the physical order ORD-77418, where it is, wrong or damaged item, returns, delivery address.\n{\"intent\": \"shipping\", \"order_id\": \"ORD-77418\"}",
+      "output_sha256": "1e4dc130a6f20e603ffbaa91f343dadb5d3b1845dcaf369bc2d29fb5fc0b6c3a",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 1088.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-040",
+      "run": 0,
+      "output": "Ticket: delivery is showing delayed for four days with no update. ORD-51002.\n{\"intent\": \"shipping\", \"order_id\": \"ORD-51002\"}",
+      "output_sha256": "09d3b5ae698ae67b24bd59b3d72f49a125ef49bd5f47f0c576b6667d63bb9b40",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 958.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-041",
+      "run": 0,
+      "output": "Ticket: please schedule a pickup for ORD-63991.",
+      "output_sha256": "592188dcf4ed8765f392dd291a97fc519ff7a6c6dd76e5c7ed72853148375933",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 509.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-042",
+      "run": 0,
+      "output": "Ticket: please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "3b70d1fde7e068c297deb8e69d3fed13bba59adee13ccdfa08cff07f27d87ba6",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'shipping'), order_id='none' (expected 'ORD-20887')",
+      "latency_ms": 650.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-043",
+      "run": 0,
+      "output": "Ticket: tracking number does not work on the courier site for ORD-43390.",
+      "output_sha256": "8f213948ad269da0adcc1480b6473ea9c70d5f4c3dc6155287c0ac10c82d23cc",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 686.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-044",
+      "run": 0,
+      "output": "Ticket: the physical order ORD-10023 is stuck at out for delivery since monday.",
+      "output_sha256": "f4ca850dd066b8401f8e0f77de68eb02340ce25d9f64167f39aae4496462ec59",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 759.1,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-045",
+      "run": 0,
+      "output": "{\"intent\": \"shipping\", \"order_id\": \"ORD-56700\"}",
+      "output_sha256": "ac4377a4059216bd8a0c7873c12cab6b5f54bbc60c8bba463b5b4065eab64047",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 601.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-046",
+      "run": 0,
+      "output": "Ticket: please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "3b70d1fde7e068c297deb8e69d3fed13bba59adee13ccdfa08cff07f27d87ba6",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'shipping'), order_id='none' (expected 'ORD-30288')",
+      "latency_ms": 605.1,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-047",
+      "run": 0,
+      "output": "Ticket: please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "3b70d1fde7e068c297deb8e69d3fed13bba59adee13ccdfa08cff07f27d87ba6",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'shipping'), order_id='none' (expected 'ORD-71845')",
+      "latency_ms": 608.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-048",
+      "run": 0,
+      "output": "Ticket: the physical order. where it is, wrong or damaged item, returns, delivery address.\n{\"intent\": \"shipping\", \"order_id\": \"none\"}",
+      "output_sha256": "e443550010bc391a184309736f3d027fa09cd11d587d6c9793114dfb952eb656",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong order_id='none' (expected 'ORD-91104')",
+      "latency_ms": 839.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    }
+  ]
+}

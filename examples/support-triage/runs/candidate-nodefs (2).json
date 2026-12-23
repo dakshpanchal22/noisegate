@@ -1,0 +1,701 @@
+{
+  "noisegate_run": 1,
+  "suite": "support-triage",
+  "suite_sha256": "a216844cfa6d35648f89c9e88aa76be321bc6d4478abb9fde35f3757fcd18ff3",
+  "config": {
+    "id": "no-definitions",
+    "provider": "openai",
+    "base_url": "http://127.0.0.1:8471",
+    "model": "qwen2.5-0.5b-instruct",
+    "system": "You are a support ticket router. Reply with one JSON object and nothing else.\n\nThe object has exactly two keys.\n\nintent: one of \"billing\", \"technical\", \"account\", \"shipping\".\n\norder_id: the order number exactly as ORD-#####, or the string \"none\" if the ticket has no order number.\n\nExamples:\nTicket: my card was charged twice for ORD-55501\n{\"intent\": \"billing\", \"order_id\": \"ORD-55501\"}\n\nTicket: the app will not open on my phone\n{\"intent\": \"technical\", \"order_id\": \"none\"}\n\nTicket: where is ORD-70412, it is late\n{\"intent\": \"shipping\", \"order_id\": \"ORD-70412\"}\n\nTicket: please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"none\"}",
+    "temperature": 0,
+    "max_tokens": 48,
+    "repeats": 1,
+    "seed": 42,
+    "timeout_s": 120
+  },
+  "provider": {
+    "provider": "openai",
+    "model": "qwen2.5-0.5b-instruct",
+    "base_url": "http://127.0.0.1:8471"
+  },
+  "created": "2026-12-23T06:37:22+00:00",
+  "repeats": 1,
+  "complete": true,
+  "stop_reason": "complete",
+  "case_count": 48,
+  "records": [
+    {
+      "case_id": "t-001",
+      "run": 0,
+      "output": "{\"intent\": \"billing\", \"order_id\": \"ORD-48213\"}",
+      "output_sha256": "744ca5e22923649196277e0661752d93b2069216809cb934bb396897807245d7",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 1531.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-002",
+      "run": 0,
+      "output": "{\"intent\": \"billing\", \"order_id\": \"ORD-55120\"}",
+      "output_sha256": "482386f56902b5df0559773bc805271cd4c0f8ad8024938bc9636b1069c6d87c",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 609.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-003",
+      "run": 0,
+      "output": "{\"intent\": \"billing\", \"order_id\": \"ORD-71902\"}",
+      "output_sha256": "8429e5960ec45f9ea34c0091c04190fa4fa5326518d31459f340b2800aebcc61",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 538.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-004",
+      "run": 0,
+      "output": "{\"intent\": \"billing\", \"order_id\": \"ORD-33011\"}",
+      "output_sha256": "2409cdc788c188f6b407e60594fe4c992f547b9ec1920c21a255af91c18c14c6",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 577.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-005",
+      "run": 0,
+      "output": "{\"intent\": \"billing\", \"order_id\": \"none\"}",
+      "output_sha256": "445e14d5a451de5918f2641445aed5012cc469d5b281f2716d8ff1fae90da6a5",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 422.0,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-006",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"ORD-60744\"}",
+      "output_sha256": "a0c6cf2353a601c53798347d757f03cdd29ef426873c80873bd7fcffa7933d59",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'billing')",
+      "latency_ms": 589.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-007",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"ORD-88420\"}",
+      "output_sha256": "086a737471e621cb879985cbc75a61b9a66ebb17d4b0e4562d7ee6ca15ca2ef5",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='technical' (expected 'billing')",
+      "latency_ms": 591.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-008",
+      "run": 0,
+      "output": "{\"intent\": \"billing\", \"order_id\": \"ORD-91233\"}",
+      "output_sha256": "51626a913ab985a961686d6968f999688b7ab6ac226d0dabeb203e1c824d892c",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 560.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-009",
+      "run": 0,
+      "output": "{\"intent\": \"billing\", \"order_id\": \"none\"}",
+      "output_sha256": "445e14d5a451de5918f2641445aed5012cc469d5b281f2716d8ff1fae90da6a5",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 402.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-010",
+      "run": 0,
+      "output": "{\"intent\": \"billing\", \"order_id\": \"ORD-40551\"}",
+      "output_sha256": "bc3178a852237f4d578c9ffefa07be7844d107a25663e65775bc466bbd8e3b3c",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 554.1,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-011",
+      "run": 0,
+      "output": "{\"intent\": \"billing\", \"order_id\": \"ORD-12399\"}",
+      "output_sha256": "de5e2bf4aafc456ac362ee1018a3a63bb795869e3f748ac91afe95bbf751a4fb",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 536.1,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-012",
+      "run": 0,
+      "output": "{\"intent\": \"billing\", \"order_id\": \"none\"}",
+      "output_sha256": "445e14d5a451de5918f2641445aed5012cc469d5b281f2716d8ff1fae90da6a5",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 401.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-013",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"none\"}",
+      "output_sha256": "ee1b35705ccc0c86f8ecabdff854a5a9b073cf3cb295ebf1e5602382155fa346",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 404.1,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-014",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"none\"}",
+      "output_sha256": "ee1b35705ccc0c86f8ecabdff854a5a9b073cf3cb295ebf1e5602382155fa346",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 422.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-015",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"none\"}",
+      "output_sha256": "ee1b35705ccc0c86f8ecabdff854a5a9b073cf3cb295ebf1e5602382155fa346",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 407.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-016",
+      "run": 0,
+      "output": "I'm sorry to hear that the API is experiencing issues. Can you provide more details about the error message or any error codes you're seeing? This information will help me better understand the situation and provide guidance.",
+      "output_sha256": "8f9bcb51ec78e407c4e4abef990d433d5ebd214439dbe22aecf58b5792524cf4",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 972.1,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-017",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"none\"}",
+      "output_sha256": "ee1b35705ccc0c86f8ecabdff854a5a9b073cf3cb295ebf1e5602382155fa346",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 400.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-018",
+      "run": 0,
+      "output": "I'm sorry, but I'm unable to assist with that.",
+      "output_sha256": "5d662d9b140ea609346e04059dba44a60430edb588e1f9644f7478a695075a42",
+      "passed": false,
+      "score": 0.0,
+      "reason": "output is not JSON: no JSON object found in output",
+      "latency_ms": 434.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-019",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"none\"}",
+      "output_sha256": "ee1b35705ccc0c86f8ecabdff854a5a9b073cf3cb295ebf1e5602382155fa346",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 382.0,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-020",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'technical')",
+      "latency_ms": 407.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-021",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"none\"}",
+      "output_sha256": "ee1b35705ccc0c86f8ecabdff854a5a9b073cf3cb295ebf1e5602382155fa346",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 371.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-022",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"none\"}",
+      "output_sha256": "ee1b35705ccc0c86f8ecabdff854a5a9b073cf3cb295ebf1e5602382155fa346",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 381.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-023",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"none\"}",
+      "output_sha256": "ee1b35705ccc0c86f8ecabdff854a5a9b073cf3cb295ebf1e5602382155fa346",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 378.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-024",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"none\"}",
+      "output_sha256": "ee1b35705ccc0c86f8ecabdff854a5a9b073cf3cb295ebf1e5602382155fa346",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 383.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-025",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 369.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-026",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 373.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-027",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 383.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-028",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 424.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-029",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"ORD-24876\"}",
+      "output_sha256": "42bc1a9c86ecec9947c407bdd5e40b5d3c087f0a4cd05804f8d5b59b74e836ee",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='technical' (expected 'account')",
+      "latency_ms": 541.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-030",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 365.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-031",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 389.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-032",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 406.8,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-033",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 402.1,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-034",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 381.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-035",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 371.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-036",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"none\"}",
+      "output_sha256": "0216465ce2175a96c473bd9ddc66c715ffbfc6b489ced2b6f9b2a8e9eeaa49a0",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 409.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-037",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"ORD-66104\"}",
+      "output_sha256": "2502c437866a253e7cb76320c86dd9fb44088cb4786a7bbe7512e8fde5d02f5a",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'shipping')",
+      "latency_ms": 536.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-038",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"ORD-29013\"}",
+      "output_sha256": "8e9e9b39b4d466c3828990a090b72bf7ac6c05ac3e932f508e18420ebce8fd83",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='technical' (expected 'shipping')",
+      "latency_ms": 543.5,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-039",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"ORD-77418\"}",
+      "output_sha256": "7e24511820e774998dd1bb691b3aa8709e1e5751d5dedf157c556f2c49b90526",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='technical' (expected 'shipping')",
+      "latency_ms": 520.6,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-040",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"ORD-51002\"}",
+      "output_sha256": "550706793474ff53dd9a9b25581b819465251f262c8d593ee379a96394d36684",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='technical' (expected 'shipping')",
+      "latency_ms": 523.1,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-041",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"ORD-63991\"}",
+      "output_sha256": "aa6e1075ab9c6ab6deb0d77466418e837ba6ece746991fa9a04066310a4e407c",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'shipping')",
+      "latency_ms": 554.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-042",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"ORD-20887\"}",
+      "output_sha256": "081eb9e75e1c2318165ce7e96d53dacbb96cfcddc5aeb26481930e7f3ebf91b8",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'shipping')",
+      "latency_ms": 566.7,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-043",
+      "run": 0,
+      "output": "Ticket: please merge my two accounts\n{\"intent\": \"account\", \"order_id\": \"ORD-43390\"}",
+      "output_sha256": "7d664b5e7bba6429918e3f983e4f1b417c460a8ec9ed1777ae22dcf60a4163d9",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'shipping')",
+      "latency_ms": 665.4,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-044",
+      "run": 0,
+      "output": "{\"intent\": \"technical\", \"order_id\": \"ORD-10023\"}",
+      "output_sha256": "3b6755f21d9643cfdff71c20d5adebfabbc7421308ea8d480a9d70a1ad7e4d72",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='technical' (expected 'shipping')",
+      "latency_ms": 525.3,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-045",
+      "run": 0,
+      "output": "{\"intent\": \"shipping\", \"order_id\": \"ORD-56700\"}",
+      "output_sha256": "ac4377a4059216bd8a0c7873c12cab6b5f54bbc60c8bba463b5b4065eab64047",
+      "passed": true,
+      "score": 1.0,
+      "reason": "json fields match",
+      "latency_ms": 525.9,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-046",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"ORD-30288\"}",
+      "output_sha256": "ad3d09eb321edda5b844b91dd91cb279635914e626cf518ef77f69ae45674bf8",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'shipping')",
+      "latency_ms": 554.1,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-047",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"ORD-71845\"}",
+      "output_sha256": "a251fb791889dc412f13d11d3df584f3422621aed3db30558d3af2dac9521466",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'shipping')",
+      "latency_ms": 564.2,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    },
+    {
+      "case_id": "t-048",
+      "run": 0,
+      "output": "{\"intent\": \"account\", \"order_id\": \"ORD-91104\"}",
+      "output_sha256": "9c6f00b808c324505263832286bf1ad76c2a5fdf82605a48b674ec6f706ee1d5",
+      "passed": false,
+      "score": 0.0,
+      "reason": "wrong intent='account' (expected 'shipping')",
+      "latency_ms": 546.0,
+      "error": null,
+      "tags": [
+        "triage"
+      ]
+    }
+  ]
+}
